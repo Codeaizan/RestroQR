@@ -2,7 +2,7 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { randomUUID } from "node:crypto";
 import { supabaseAdmin } from "./supabase-admin.ts";
-import { commitAgainstRevision, type RevisionStore } from "./revisions.ts";
+import { commitAgainstRevision, type RevisionStore, type Version } from "./revisions.ts";
 import { initialService, type Service } from "./service.ts";
 
 export type Member = { token: string; visitId: string; id: string; tableId: string };
@@ -10,8 +10,6 @@ export type StoredService = Service & { members?: Member[] };
 export const demo = process.env.NODE_ENV !== "production" && !supabaseAdmin && process.env.RESTRO_DEMO !== "0";
 const location = resolve(process.cwd(), ".restroqr", process.env.RESTROQR_TEST === "1" ? "supabase-test-service.json" : "supabase-demo-service.json");
 const shared = globalThis as typeof globalThis & { restroqrWriteQueue?: Promise<unknown> };
-
-const table = "restroqr_service_v1";
 
 function emptyRestaurant(): StoredService {
   const state = initialService();
@@ -21,20 +19,19 @@ function emptyRestaurant(): StoredService {
 const remote: RevisionStore<StoredService> = {
   async read() {
     if (!supabaseAdmin) throw new Error("Configure SUPABASE_SECRET_KEY to run restroQR in production.");
-    const { data, error } = await supabaseAdmin.from(table).select("revision,state").eq("id", "main").maybeSingle();
+    const { data, error } = await supabaseAdmin.rpc("restroqr_read_service");
     if (error) throw new Error("Supabase service read failed (" + error.code + ").");
-    return data ? { revision: data.revision as string, state: data.state as StoredService } : { revision: null, state: emptyRestaurant() };
+    return (data as Version<StoredService> | null) ?? { revision: null, state: emptyRestaurant() };
   },
   async write(previous, state) {
     if (!supabaseAdmin) throw new Error("Supabase storage is unavailable.");
-    const revision = randomUUID();
-    const target = supabaseAdmin.from(table);
-    const change = previous
-      ? target.update({ revision, state }).eq("id", "main").eq("revision", previous)
-      : target.upsert({ id: "main", revision, state }, { onConflict: "id", ignoreDuplicates: true });
-    const { data, error } = await change.select("revision").maybeSingle();
+    const { data, error } = await supabaseAdmin.rpc("restroqr_write_service", {
+      expected_revision: previous,
+      next_revision: randomUUID(),
+      next_state: state,
+    });
     if (error) throw new Error("Supabase service write failed (" + error.code + ").");
-    return data?.revision === revision;
+    return data === true;
   },
 };
 
