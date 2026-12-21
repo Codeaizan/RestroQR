@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface relative pb-36" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Sticky Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-md py-sm flex items-center justify-between gap-sm">
+      <div class="flex items-center gap-sm min-w-0">
+        <a href="../guest-menu/GuestMenu.html" aria-label="Back to menu" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Your Cart</h1>
+      </div>
+      <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant shrink-0">
+        <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tables 16 + 17</span>
+      </span>
+    </header>
+
+    <!-- Cart Content -->
+    <main class="flex-1 flex flex-col gap-md px-lg py-md">
+
+      <!-- Single Inline Price-Change Alert Above Cart -->
+      <div id="price-change-alert" role="status" class="rounded-md bg-amber-tint border border-amber px-md py-sm flex items-start gap-sm">
+        <span class="material-symbols-outlined text-title-lg text-amber shrink-0" aria-hidden="true">info</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container text-pretty">
+          Paneer tikka’s Full price changed from ₹340 to ₹360. Review your updated total.
+        </span>
+      </div>
+
+      <!-- Editable Cart Lines (No photos) -->
+      <section aria-label="Cart items" class="flex flex-col gap-sm">
+
+        <!-- 1. Butter chicken -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1 × Butter chicken</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Main · Shared table</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹480</span>
+        </div>
+
+        <!-- 2. Garlic naan with compact quantity stepper -->
+        <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <span id="naan-line-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">2 × Garlic naan</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">₹95 each</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <div class="flex items-center gap-xs bg-surface-container-low border border-outline-variant rounded p-xs">
+              <button type="button" onclick="adjustNaanQty(-1)" aria-label="Decrease Garlic naan" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <span id="naan-qty" data-design-text-token="title-md" class="w-6 text-center font-title text-title-md text-on-surface tabular-nums">2</span>
+              <button type="button" onclick="adjustNaanQty(1)" aria-label="Increase Garlic naan" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+            <span id="naan-line-total" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums w-12 text-right">₹190</span>
+          </div>
+        </div>
+
+        <!-- 3. Full paneer tikka (Mild + Extra mint dip + Note, highlighted amber) -->
+        <div class="affected-line rounded-md bg-amber-tint border border-amber p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1 × Full paneer tikka</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mild · Extra mint dip +₹40</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Note for the chef: “No onions, please.”</span>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <div class="flex items-baseline gap-xs">
+                <span class="prev-price font-body text-body-sm text-on-surface-variant line-through tabular-nums" data-design-text-token="body-sm">₹380</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹400</span>
+              </div>
+              <a href="../dish-details/DishDetails.html" class="min-h-11 min-w-11 inline-flex items-center justify-center px-sm rounded border border-outline-variant bg-surface-container-lowest text-primary hover:bg-surface-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Full paneer tikka (Hot + Note, separate line, highlighted amber) -->
+        <div class="affected-line rounded-md bg-amber-tint border border-amber p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1 × Full paneer tikka</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hot</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Note for the chef: “Peppers on the side.”</span>
+            </div>
+            <div class="flex flex-col items-end gap-xs shrink-0">
+              <div class="flex items-baseline gap-xs">
+                <span class="prev-price font-body text-body-sm text-on-surface-variant line-through tabular-nums" data-design-text-token="body-sm">₹340</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹360</span>
+              </div>
+              <a href="../dish-details/DishDetails.html" class="min-h-11 min-w-11 inline-flex items-center justify-center px-sm rounded border border-outline-variant bg-surface-container-lowest text-primary hover:bg-surface-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Edit</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Sticky Total & Primary Action Area -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant px-lg py-md flex flex-col gap-sm">
+      <div class="flex items-baseline justify-between gap-md">
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Updated total</span>
+          <span id="prev-total-row" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Previous total ₹1,390</span>
+        </div>
+        <span id="cart-updated-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹1,430</span>
+      </div>
+
+      <button id="cart-primary-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="handleCartPrimary()" class="w-full min-h-12 inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+        <span id="cart-primary-label" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Accept prices · ₹1,430</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    let naanQty = 2;
+    let pricesAccepted = false;
+    let orderSubmitting = false;
+
+    function formatInr(amount) {
+      return '₹' + amount.toLocaleString('en-IN');
+    }
+
+    function adjustNaanQty(delta) {
+      naanQty = Math.max(1, Math.min(10, naanQty + delta));
+      document.getElementById('naan-qty').textContent = naanQty;
+      document.getElementById('naan-line-title').textContent = naanQty + ' × Garlic naan';
+      const naanTotal = naanQty * 95;
+      document.getElementById('naan-line-total').textContent = formatInr(naanTotal);
+      const total = 480 + naanTotal + 400 + 360;
+      document.getElementById('cart-updated-total').textContent = formatInr(total);
+      document.getElementById('cart-primary-label').textContent = (pricesAccepted ? 'Place order · ' : 'Accept prices · ') + formatInr(total);
+    }
+
+    function handleCartPrimary() {
+      const btn = document.getElementById('cart-primary-btn');
+      const label = document.getElementById('cart-primary-label');
+      const totalText = document.getElementById('cart-updated-total').textContent;
+
+      if (!pricesAccepted) {
+        pricesAccepted = true;
+        document.getElementById('price-change-alert').hidden = true;
+        document.getElementById('prev-total-row').hidden = true;
+        document.querySelectorAll('.affected-line').forEach((el) => {
+          el.className = 'affected-line rounded-md bg-surface-container-lowest border border-outline-variant p-md flex flex-col gap-sm';
+        });
+        document.querySelectorAll('.prev-price').forEach((el) => {
+          el.hidden = true;
+        });
+        label.textContent = 'Place order · ' + totalText;
+        return;
+      }
+
+      if (orderSubmitting) return;
+      orderSubmitting = true;
+      btn.disabled = true;
+      label.textContent = 'Sending order…';
+      setTimeout(() => {
+        label.textContent = 'Order sent · ' + totalText;
+      }, 600);
+    }
+  </script>
+
+
+</body></html>

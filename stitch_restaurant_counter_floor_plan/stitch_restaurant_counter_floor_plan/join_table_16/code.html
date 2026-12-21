@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Table 16 — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar with Back to menu, Tamarind House, and Physical Table 16 -->
+    <header class="bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-sm">
+      <a href="../guest-menu/GuestMenu.html" class="min-h-11 inline-flex items-center gap-xs pr-sm rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to menu</span>
+      </a>
+      <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant shrink-0">
+        <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">qr_code_2</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Table 16</span>
+      </span>
+    </header>
+
+    <!-- Subtle Saved Cart Context -->
+    <div class="px-lg pt-lg flex flex-col gap-xs">
+      <span data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+      <div class="flex items-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">shopping_bag</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm">Your cart (3 items) is saved on this phone while you join.</span>
+      </div>
+    </div>
+
+    <!-- Spare Join Sheet (Reachable with one thumb) -->
+    <main class="flex-1 flex flex-col justify-end px-lg pb-2xl pt-xl">
+      <section aria-labelledby="join-heading" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-xl flex flex-col gap-lg">
+
+        <div class="flex flex-col gap-xs">
+          <h1 id="join-heading" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Join Table 16</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Enter the code your waiter gave you.
+          </p>
+        </div>
+
+        <!-- Code Input with Inline Error -->
+        <div class="flex flex-col gap-sm">
+          <label for="waiter-code-input" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Waiter code</span>
+            <input id="waiter-code-input" type="text" inputmode="numeric" autocomplete="one-time-code" value="4812" aria-invalid="true" aria-describedby="code-error-msg" oninput="clearInlineError()" class="w-full min-h-12 rounded border-2 border-error bg-surface-container-lowest px-md py-sm font-headline text-headline-md text-on-surface tabular-nums tracking-widest focus:border-primary focus:ring-2 focus:ring-primary">
+          </label>
+
+          <!-- Inline Error Message (High contrast, neutral wording) -->
+          <div id="code-error-msg" role="alert" class="rounded bg-error-container px-md py-sm flex items-start gap-sm">
+            <span class="material-symbols-outlined text-title-md text-on-error-container shrink-0" aria-hidden="true">error</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container text-pretty">
+              That code didn’t work. Check the code or ask your waiter for a new one.
+            </span>
+          </div>
+        </div>
+
+        <!-- Primary Action -->
+        <button id="join-table-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="attemptJoin()" class="w-full min-h-12 inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Join table</span>
+        </button>
+
+        <!-- Success state (Hidden until valid code entered) -->
+        <div id="join-success-msg" hidden role="status" class="rounded-md bg-primary-tint border border-primary p-md flex flex-col gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-tint">Joined Tables 16 + 17</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint">Your party shares one visit. Taking you back to your cart.</span>
+        </div>
+
+        <!-- Secondary Guidance -->
+        <div class="flex flex-col gap-xs pt-sm border-t border-outline-variant">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Need a new code? Ask a staff member in person.
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            At a different table? Scan its QR.
+          </span>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    function clearInlineError() {
+      const input = document.getElementById('waiter-code-input');
+      input.className = 'w-full min-h-12 rounded border border-outline-variant bg-surface-container-lowest px-md py-sm font-headline text-headline-md text-on-surface tabular-nums tracking-widest focus:border-primary focus:ring-2 focus:ring-primary';
+      input.setAttribute('aria-invalid', 'false');
+      document.getElementById('code-error-msg').hidden = true;
+    }
+
+    function attemptJoin() {
+      const val = (document.getElementById('waiter-code-input').value || '').trim();
+      if (val === '4829' || val === 'TH-4829') {
+        document.getElementById('code-error-msg').hidden = true;
+        document.getElementById('join-success-msg').hidden = false;
+      } else {
+        document.getElementById('code-error-msg').hidden = false;
+      }
+    }
+  </script>
+
+
+</body></html>

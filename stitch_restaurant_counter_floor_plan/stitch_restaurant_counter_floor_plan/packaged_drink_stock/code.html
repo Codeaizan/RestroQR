@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packaged Drink Stock — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- 3-Column Counter Workspace: Slim Left Rail (212px) | Stock List (1fr) | Adjustment & History Panel (470px) -->
+  <div class="grid grid-cols-[212px_1fr_470px] min-h-[1024px] bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SLIM LEFT RAIL (Menu active) -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex flex-col gap-xs px-sm pt-xs">
+          <span data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">restroQR</span>
+            <span class="w-xs h-xs rounded-full bg-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Counter</span>
+          </div>
+        </div>
+
+        <nav aria-label="Counter navigation" class="flex flex-col gap-xs">
+          <a href="../counter-floor-plan/CounterFloorPlan.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="../payments/Payments.html" class="flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-amber-container text-on-amber-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+            </span>
+          </a>
+          <a href="../menu-management/MenuManagement.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu</span>
+          </a>
+          <a href="../shift-reconciliation/ShiftReconciliation.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Shift report</span>
+          </a>
+          <a href="../restaurant-settings/RestaurantSettings.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm px-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface whitespace-nowrap">Dinner service</span>
+          <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Counter</span>
+          </span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">20:18 · Dev Singh</span>
+      </div>
+    </aside>
+
+    <!-- 2. LEFT WORKSPACE: PACKAGED DRINK STOCK LIST -->
+    <main class="flex flex-col min-w-0 bg-surface p-xl gap-lg">
+
+      <!-- Breadcrumb & Header -->
+      <header class="flex flex-col gap-md border-b border-outline-variant pb-lg">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs">
+          <a href="../menu-management/MenuManagement.html" class="font-label text-label-md text-on-surface-variant hover:text-on-surface hover:underline">Menu</a>
+          <span class="font-label text-label-md text-on-surface-variant" aria-hidden="true">/</span>
+          <span class="font-label text-label-md text-on-surface">Packaged drink stock</span>
+        </nav>
+
+        <div class="flex items-baseline justify-between gap-md flex-wrap">
+          <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Packaged Drink Stock</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Prepared dishes stay on Kitchen Menu Availability
+          </span>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <label class="flex-1 min-w-52 flex items-center gap-sm rounded border border-outline-variant bg-surface-container-lowest px-md min-h-11 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="drink-search" type="search" placeholder="Search packaged drinks" oninput="filterDrinks()" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-on-surface placeholder:text-neutral-40 focus:ring-0">
+          </label>
+
+          <div class="flex items-center gap-xs" role="tablist" aria-label="Drink stock filter">
+            <button type="button" onclick="setDrinkFilter(&#39;all&#39;, this)" class="drink-filter min-h-11 px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md">All drinks</button>
+            <button type="button" onclick="setDrinkFilter(&#39;soldout&#39;, this)" class="drink-filter min-h-11 px-md py-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container-high">Sold out</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stock Table -->
+      <section aria-label="Packaged drinks inventory" class="rounded-lg bg-surface-container-lowest border border-outline-variant overflow-hidden">
+        <div class="grid grid-cols-[1fr_110px_110px_96px] gap-md px-lg py-sm bg-surface-container-low border-b border-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Drink</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">In stock</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Guest menu</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-right">Updated</span>
+        </div>
+
+        <div id="drink-rows" class="divide-y divide-outline-variant">
+          <!-- Row 1: Packaged Cola (Selected) -->
+          <button type="button" data-name="Packaged Cola" data-status="available" onclick="selectDrink(&#39;cola&#39;, this)" class="drink-row w-full grid grid-cols-[1fr_110px_110px_96px] gap-md items-center px-lg py-md text-left bg-primary-tint border-l-4 border-primary transition-colors duration-state-change">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Packaged Cola</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">300 ml bottle · ₹80</span>
+            </div>
+            <span id="row-cola-count" data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">9 bottles</span>
+            <span>
+              <span id="row-cola-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-lowest text-on-primary-tint border border-primary">
+                <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>
+              </span>
+            </span>
+            <span id="row-cola-time" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums text-right">20:14</span>
+          </button>
+
+          <!-- Row 2: Packaged sparkling water (Sold out) -->
+          <button type="button" data-name="Packaged sparkling water" data-status="soldout" onclick="selectDrink(&#39;water&#39;, this)" class="drink-row w-full grid grid-cols-[1fr_110px_110px_96px] gap-md items-center px-lg py-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Packaged sparkling water</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">500 ml bottle · ₹90</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-clay tabular-nums">0 bottles</span>
+            <span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-clay-container text-on-clay-container">
+                <span class="w-sm h-sm rounded-full bg-clay" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Sold out</span>
+              </span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums text-right">19:40</span>
+          </button>
+
+          <!-- Row 3: Packaged orange soda -->
+          <button type="button" data-name="Packaged orange soda" data-status="available" onclick="selectDrink(&#39;orange&#39;, this)" class="drink-row w-full grid grid-cols-[1fr_110px_110px_96px] gap-md items-center px-lg py-md text-left hover:bg-surface-container-low transition-colors duration-state-change">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Packaged orange soda</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">300 ml bottle · ₹80</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">6 bottles</span>
+            <span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant">
+                <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Available</span>
+              </span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums text-right">18:30</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 3. RIGHT PANEL: STOCK ADJUSTMENT & MOVEMENT HISTORY -->
+    <aside aria-label="Stock adjustment" class="min-h-[1024px] bg-surface-container-lowest border-l border-outline-variant flex flex-col justify-between p-lg gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-md">
+
+        <!-- Selected Item Header & Current Count -->
+        <div class="flex items-start justify-between gap-sm border-b border-outline-variant pb-md">
+          <div class="flex flex-col gap-xs">
+            <h2 id="panel-item-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Packaged Cola</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              12 bottles counted at opening · 3 bottles deducted when orders were accepted.
+            </p>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span id="panel-current-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">9 bottles</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Current stock</span>
+          </div>
+        </div>
+
+        <!-- Three Adjustment Reasons -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Adjustment reason</span>
+          <div class="grid grid-cols-3 gap-xs" role="radiogroup" aria-label="Adjustment reason">
+            <button type="button" onclick="selectReason(&#39;restock&#39;, this)" class="reason-btn min-h-11 px-sm py-xs rounded border border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface-variant hover:bg-surface-container text-center">Restock</button>
+            <button type="button" onclick="selectReason(&#39;correct&#39;, this)" class="reason-btn min-h-11 px-sm py-xs rounded border border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface-variant hover:bg-surface-container text-center">Correct count</button>
+            <button type="button" onclick="selectReason(&#39;void-return&#39;, this)" class="reason-btn min-h-11 px-sm py-xs rounded border-2 border-primary bg-primary-tint font-label text-label-md text-on-primary-tint text-center">Return from voided order</button>
+          </div>
+        </div>
+
+        <!-- Linked Void Record (Table 15) -->
+        <div id="void-return-section" class="flex flex-col gap-sm">
+          <div class="rounded-md bg-amber-tint border border-amber p-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-amber-container tabular-nums">Table 15 · Void approved</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-amber">Unreturned</span>
+            </div>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-amber-container tabular-nums">1 × Cola · Void approved · Cancelled before opening.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container">
+              Recorded separately from the approved void. Stock increases only after physical return.
+            </span>
+          </div>
+
+          <!-- Physical Return Confirmation Checkbox -->
+          <label class="min-h-11 rounded border border-outline-variant bg-surface-container-low px-md py-sm flex items-center gap-sm cursor-pointer">
+            <input id="returned-checkbox" type="checkbox" checked onchange="updateAdjustmentPreview()" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">
+              The unopened bottle was returned to stock.
+            </span>
+          </label>
+        </div>
+
+        <!-- Restock / Correct Count Input (Hidden in Return from voided order mode) -->
+        <div id="manual-qty-section" hidden class="flex flex-col gap-xs">
+          <label for="manual-qty-input" id="manual-qty-label" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Bottles to add</label>
+          <input id="manual-qty-input" type="number" min="0" value="6" oninput="updateAdjustmentPreview()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-xs font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </div>
+
+        <!-- Prominent Stock Change Preview -->
+        <div class="rounded-md bg-primary-tint border-2 border-primary p-md flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Resulting stock preview</span>
+          <span id="stock-change-preview" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">
+            9 current + 1 returned = 10 bottles
+          </span>
+        </div>
+
+        <!-- Duplicate Return / Live Order Refresh Feedback -->
+        <div id="adjustment-feedback" hidden role="status" class="rounded bg-surface-container-low border border-outline-variant px-md py-sm">
+          <span id="adjustment-feedback-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface"></span>
+        </div>
+
+        <!-- Primary & Secondary Actions -->
+        <div class="flex items-center gap-sm">
+          <button type="button" onclick="cancelAdjustment()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-lg py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button id="record-return-btn" type="button" onclick="recordAdjustment()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 min-h-11 px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+            <span id="record-return-label" data-design-text-token="label-lg" class="font-label text-label-lg">Record return</span>
+          </button>
+        </div>
+
+        <!-- Compact Movement History -->
+        <section aria-label="Movement history" class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Movement history</span>
+
+          <div id="history-list" class="flex flex-col divide-y divide-outline-variant rounded border border-outline-variant bg-surface-container-low">
+            <div class="px-md py-sm grid grid-cols-[44px_36px_1fr] gap-sm items-baseline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">20:14</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">−1</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Order accepted · Table 16 + 17</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Maya</span>
+              </div>
+            </div>
+
+            <div class="px-md py-sm grid grid-cols-[44px_36px_1fr] gap-sm items-baseline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">19:48</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">−2</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Order accepted · Table 12</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Maya</span>
+              </div>
+            </div>
+
+            <div class="px-md py-sm grid grid-cols-[44px_36px_1fr] gap-sm items-baseline">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">17:00</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">+12</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Opening count</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Dev Singh</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    let currentCount = 9;
+    let activeReason = 'void-return';
+    let returnRecorded = false;
+    let activeFilter = 'all';
+
+    function selectReason(reason, btn) {
+      activeReason = reason;
+      document.querySelectorAll('.reason-btn').forEach((el) => {
+        el.className = 'reason-btn min-h-11 px-sm py-xs rounded border border-outline-variant bg-surface-container-low font-label text-label-md text-on-surface-variant hover:bg-surface-container text-center';
+      });
+      btn.className = 'reason-btn min-h-11 px-sm py-xs rounded border-2 border-primary bg-primary-tint font-label text-label-md text-on-primary-tint text-center';
+
+      document.getElementById('void-return-section').hidden = reason !== 'void-return';
+      document.getElementById('manual-qty-section').hidden = reason === 'void-return';
+      if (reason === 'restock') {
+        document.getElementById('manual-qty-label').textContent = 'Bottles added';
+        document.getElementById('record-return-label').textContent = 'Record restock';
+      } else if (reason === 'correct') {
+        document.getElementById('manual-qty-label').textContent = 'Corrected physical count';
+        document.getElementById('record-return-label').textContent = 'Save count';
+      } else {
+        document.getElementById('record-return-label').textContent = 'Record return';
+      }
+      updateAdjustmentPreview();
+    }
+
+    function updateAdjustmentPreview() {
+      const preview = document.getElementById('stock-change-preview');
+      const btn = document.getElementById('record-return-btn');
+
+      if (activeReason === 'void-return') {
+        const checked = document.getElementById('returned-checkbox').checked;
+        const delta = checked ? 1 : 0;
+        preview.textContent = `${currentCount} current + ${delta} returned = ${currentCount + delta} bottles`;
+        btn.disabled = !checked || returnRecorded;
+      } else if (activeReason === 'restock') {
+        const add = Math.max(0, parseInt(document.getElementById('manual-qty-input').value || '0', 10));
+        preview.textContent = `${currentCount} current + ${add} restocked = ${currentCount + add} bottles`;
+        btn.disabled = add <= 0;
+      } else {
+        const next = Math.max(0, parseInt(document.getElementById('manual-qty-input').value || '0', 10));
+        preview.textContent = `${currentCount} current → ${next} counted bottles`;
+        btn.disabled = false;
+      }
+    }
+
+    function recordAdjustment() {
+      const feedback = document.getElementById('adjustment-feedback');
+      const feedbackText = document.getElementById('adjustment-feedback-text');
+
+      if (activeReason === 'void-return') {
+        if (returnRecorded) {
+          feedbackText.textContent = 'Return already recorded for Table 15 void (1 × Cola at 20:19).';
+          feedback.hidden = false;
+          return;
+        }
+        currentCount += 1;
+        returnRecorded = true;
+        document.getElementById('panel-current-count').textContent = `${currentCount} bottles`;
+        document.getElementById('row-cola-count').textContent = `${currentCount} bottles`;
+        document.getElementById('row-cola-time').textContent = '20:19';
+        feedbackText.textContent = 'Recorded +1 bottle returned from Table 15 void.';
+        feedback.hidden = false;
+
+        const row = document.createElement('div');
+        row.className = 'px-md py-sm grid grid-cols-[44px_36px_1fr] gap-sm items-baseline';
+        row.innerHTML = `
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums">20:19</span>
+          <span class="font-title text-title-md text-primary tabular-nums">+1</span>
+          <div class="flex flex-col">
+            <span class="font-body text-body-sm text-on-surface">Return from voided order · Table 15</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Dev Singh</span>
+          </div>
+        `;
+        document.getElementById('history-list').prepend(row);
+        updateAdjustmentPreview();
+      }
+    }
+
+    function cancelAdjustment() {
+      document.getElementById('adjustment-feedback').hidden = true;
+    }
+
+    function setDrinkFilter(filter, btn) {
+      activeFilter = filter;
+      document.querySelectorAll('.drink-filter').forEach((el) => {
+        el.className = 'drink-filter min-h-11 px-md py-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container-high';
+      });
+      btn.className = 'drink-filter min-h-11 px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md';
+      filterDrinks();
+    }
+
+    function filterDrinks() {
+      const q = document.getElementById('drink-search').value.trim().toLowerCase();
+      document.querySelectorAll('.drink-row').forEach((row) => {
+        const name = row.dataset.name.toLowerCase();
+        const status = row.dataset.status;
+        const matchQuery = !q || name.includes(q);
+        const matchFilter = activeFilter === 'all' || status === 'soldout';
+        row.hidden = !(matchQuery && matchFilter);
+      });
+    }
+
+    function selectDrink(id, rowEl) {
+      document.querySelectorAll('.drink-row').forEach((r) => {
+        r.classList.remove('bg-primary-tint', 'border-l-4', 'border-primary');
+      });
+      rowEl.classList.add('bg-primary-tint', 'border-l-4', 'border-primary');
+    }
+  </script>
+
+
+</body></html>

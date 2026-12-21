@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requests — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface relative pb-96" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header (Matches Waiter Tables & Pickups shell) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-baseline gap-sm">
+        <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Requests</h1>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Tamarind House</span>
+      </div>
+      <div class="flex items-center gap-xs px-sm py-xs rounded-full bg-surface-container border border-outline-variant">
+        <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Maya</span>
+      </div>
+    </header>
+
+    <!-- Single Queue with Filters -->
+    <main class="flex-1 flex flex-col gap-md px-lg py-md">
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-xs overflow-x-auto" role="tablist" aria-label="Request filters">
+        <button type="button" onclick="filterRequests(&#39;all&#39;, this)" class="req-chip min-h-11 shrink-0 px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md">All open</button>
+        <button type="button" onclick="filterRequests(&#39;assistance&#39;, this)" class="req-chip min-h-11 shrink-0 px-md py-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">Assistance</button>
+        <button type="button" onclick="filterRequests(&#39;bills&#39;, this)" class="req-chip min-h-11 shrink-0 px-md py-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">Bills</button>
+        <button type="button" onclick="filterRequests(&#39;payment&#39;, this)" class="req-chip min-h-11 shrink-0 px-md py-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">Payment checks</button>
+      </div>
+
+      <!-- Queue Rows -->
+      <section aria-label="Open guest requests" class="flex flex-col gap-sm">
+
+        <!-- 1. Table 15 · Assistance · New · 4 minutes ago -->
+        <div data-req-type="assistance" class="req-row rounded-md bg-surface-container-lowest border border-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm flex-wrap">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Table 15</span>
+                <span id="t15-status-badge" data-component-id="badge-status-amber" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-container text-on-amber-container">
+                  <span class="w-sm h-sm rounded-full bg-amber" aria-hidden="true"></span>
+                  <span id="t15-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">New</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Assistance · 4 minutes ago</span>
+            </div>
+            <button id="t15-ack-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="acknowledgeTable15()" class="min-h-11 shrink-0 inline-flex items-center justify-center px-md py-sm rounded bg-surface-container-lowest border border-outline-variant text-primary hover:bg-primary-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Acknowledge</span>
+            </button>
+          </div>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Guest wants to discuss an item already sent.</span>
+        </div>
+
+        <!-- 2. Tables 16 + 17 · Requested bill · Acknowledged · 2 minutes ago (Selected) -->
+        <button type="button" data-req-type="bills" onclick="openBillSheet()" class="req-row w-full min-h-11 text-left rounded-md bg-primary-tint border-2 border-primary p-md flex items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center gap-sm flex-wrap">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary-tint">Tables 16 + 17</span>
+              <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-lowest text-on-primary-tint border border-outline-variant">
+                <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Acknowledged</span>
+              </span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint tabular-nums">Requested bill · 2 minutes ago</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary-tint tabular-nums shrink-0">₹540</span>
+        </button>
+
+        <!-- 3. Tables 12 + 13 · Guest reports UPI payment · 1 minute ago -->
+        <div data-req-type="payment" class="req-row rounded-md bg-surface-container-lowest border border-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm flex-wrap">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tables 12 + 13</span>
+                <span data-component-id="badge-status-amber" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-container text-on-amber-container">
+                  <span class="w-sm h-sm rounded-full bg-amber" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Awaiting verification</span>
+                </span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Guest reports UPI payment · 1 minute ago</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span id="counter-verify-note" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Counter confirms UPI credit</span>
+            <button id="counter-verify-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="notifyCounter()" class="min-h-11 shrink-0 inline-flex items-center justify-center px-md py-sm rounded bg-surface-container-lowest border border-outline-variant text-primary hover:bg-primary-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span id="counter-verify-label" data-design-text-token="label-lg" class="font-label text-label-lg">Ask Counter to verify</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Bill Review Sheet (Open for Tables 16 + 17, docked above bottom nav) -->
+    <section id="bill-review-sheet" aria-labelledby="bill-sheet-heading" class="fixed bottom-16 left-0 right-0 z-30 max-w-md mx-auto bg-surface-container-lowest border-t-2 border-primary rounded-t-lg px-lg pt-md pb-md flex flex-col gap-sm">
+      <div class="flex items-start justify-between gap-sm">
+        <div class="flex flex-col gap-xs">
+          <h2 id="bill-sheet-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tables 16 + 17 · Bill review</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Shared bill · Both lines served</span>
+        </div>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="closeBillSheet()" aria-label="Close bill review" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Bill Changed Alert (Hidden in ready-to-finalize frame) -->
+      <div id="bill-changed-alert" hidden role="alert" class="rounded-md bg-amber-tint border border-amber p-sm flex items-center gap-sm">
+        <span class="material-symbols-outlined text-title-md text-amber shrink-0" aria-hidden="true">warning</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container">Order updated. Please review the latest bill before finalizing.</span>
+      </div>
+
+      <!-- Served Lines -->
+      <div class="flex flex-col gap-xs">
+        <div class="rounded-md bg-surface-container-low border border-outline-variant px-md py-sm flex items-start justify-between gap-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">1 × Full paneer tikka · ₹340</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mild spice · Extra mint dip +₹40</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹380</span>
+        </div>
+
+        <div class="rounded-md bg-surface-container-low border border-outline-variant px-md py-sm flex items-center justify-between gap-md">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">2 × Packaged Cola</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">₹80 each</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹160</span>
+        </div>
+      </div>
+
+      <!-- Running Total & Explanation -->
+      <div class="flex flex-col gap-xs pt-xs border-t border-outline-variant">
+        <div class="flex items-baseline justify-between gap-md">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Running total</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹540</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+          Guests can choose payment after you finalize. New orders will pause.
+        </p>
+      </div>
+
+      <!-- Primary Finalize Action -->
+      <div id="finalize-action-wrap">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="finalizeBill()" class="w-full min-h-12 inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Finalize bill · ₹540</span>
+        </button>
+      </div>
+
+      <!-- Finalized State (Hidden until tapped) -->
+      <div id="bill-finalized-status" hidden role="status" class="rounded-md bg-primary-tint border border-primary p-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-tint">Bill finalized · Guests can now pay ₹540</span>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation (Requests active) -->
+    <nav aria-label="Waiter workspace navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-surface-container-lowest border-t border-outline-variant grid grid-cols-3 h-16">
+      <a href="../tables/Tables.html" class="min-h-11 flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Tables</span>
+      </a>
+      <a href="../pickups/Pickups.html" class="min-h-11 flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">room_service</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Pickups</span>
+      </a>
+      <a href="#requests" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-xs text-primary">
+        <div class="relative inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="ml-xs inline-flex items-center justify-center px-xs rounded-full bg-amber-container text-on-amber-container tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">3</span>
+          </span>
+        </div>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Requests</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function filterRequests(type, btn) {
+      document.querySelectorAll('.req-chip').forEach((el) => {
+        el.className = 'req-chip min-h-11 shrink-0 px-md py-xs rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md';
+      });
+      btn.className = 'req-chip min-h-11 shrink-0 px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md';
+
+      document.querySelectorAll('.req-row').forEach((row) => {
+        const rowType = row.getAttribute('data-req-type');
+        row.hidden = !(type === 'all' || rowType === type);
+      });
+    }
+
+    function acknowledgeTable15() {
+      const badge = document.getElementById('t15-status-badge');
+      const text = document.getElementById('t15-status-text');
+      const btn = document.getElementById('t15-ack-btn');
+      badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant';
+      badge.querySelector('span').className = 'w-sm h-sm rounded-full bg-primary';
+      text.textContent = 'Acknowledged';
+      btn.querySelector('span').textContent = 'Resolve';
+      btn.onclick = resolveTable15;
+    }
+
+    function resolveTable15() {
+      const badge = document.getElementById('t15-status-badge');
+      const text = document.getElementById('t15-status-text');
+      const btn = document.getElementById('t15-ack-btn');
+      badge.className = 'inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant';
+      text.textContent = 'Resolved';
+      btn.hidden = true;
+    }
+
+    function notifyCounter() {
+      const btn = document.getElementById('counter-verify-btn');
+      const label = document.getElementById('counter-verify-label');
+      label.textContent = 'Counter notified';
+      btn.disabled = true;
+      btn.className = 'min-h-11 shrink-0 inline-flex items-center justify-center px-md py-sm rounded bg-surface-container-high border border-outline-variant text-on-surface-variant cursor-default';
+    }
+
+    function openBillSheet() {
+      document.getElementById('bill-review-sheet').hidden = false;
+    }
+
+    function closeBillSheet() {
+      document.getElementById('bill-review-sheet').hidden = true;
+    }
+
+    function finalizeBill() {
+      document.getElementById('finalize-action-wrap').hidden = true;
+      document.getElementById('bill-finalized-status').hidden = false;
+    }
+  </script>
+
+
+</body></html>

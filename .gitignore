@@ -1,0 +1,10 @@
+.next/
+.next-browser/
+node_modules/
+.env*
+!.env.example
+.restroqr/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/

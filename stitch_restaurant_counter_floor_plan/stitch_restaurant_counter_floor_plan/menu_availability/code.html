@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Availability — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-kds-bg text-kds-on-surface font-body antialiased">
+
+  <!-- Landscape Tablet Kitchen Display (1280 × 800): Compact Header + List & Detail Panel -->
+  <div class="min-h-[1024px] bg-kds-bg text-kds-on-surface flex flex-col p-lg gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- COMPACT HEADER: Kitchen Board & Menu Availability navigation -->
+    <header class="flex items-center justify-between gap-lg border-b border-kds-border pb-md">
+      <div class="flex items-baseline gap-md">
+        <span data-design-text-token="display-brand" class="font-display text-display-brand text-kds-on-surface">Tamarind House</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-kds-on-surface-variant">Kitchen · Dinner service</span>
+      </div>
+
+      <!-- Two Main Navigation Choices -->
+      <nav aria-label="Kitchen navigation" class="flex items-center gap-sm">
+        <a href="#" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-kds-surface border border-kds-border text-kds-on-surface-variant hover:bg-kds-surface-raised hover:text-kds-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">view_column</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Kitchen Board</span>
+        </a>
+        <a href="#" aria-current="page" class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary border border-primary-container">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant_menu</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu Availability</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Packaged stock: Counter</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant tabular-nums">Updated 8:18 PM</span>
+      </div>
+    </header>
+
+    <!-- TWO-COLUMN WORKSPACE: Prepared Menu List (Left) | Selected Dish Panel (Right, 400px) -->
+    <main class="grid grid-cols-[1fr_400px] gap-lg flex-1 items-start">
+
+      <!-- LEFT COLUMN: Search, Station/Status Filters, Status Banner & List -->
+      <section aria-label="Prepared menu items" class="flex flex-col gap-md">
+
+        <!-- Search & Filters -->
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <label class="flex items-center gap-sm rounded border border-kds-border bg-kds-surface px-md py-sm w-60 focus-within:border-primary-container">
+            <span class="material-symbols-outlined text-title-lg text-kds-on-surface-variant" aria-hidden="true">search</span>
+            <input id="dish-search-input" type="search" placeholder="Search prepared dishes" aria-label="Search prepared dishes" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-kds-on-surface placeholder:text-kds-on-surface-variant focus:ring-0">
+          </label>
+
+          <div class="flex items-center gap-xs flex-wrap" role="tablist" aria-label="Kitchen station and status filters">
+            <button type="button" data-filter="all" class="avail-filter px-md py-sm rounded bg-primary text-on-primary border border-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">All kitchen stations</span>
+            </button>
+            <button type="button" data-filter="tandoor" class="avail-filter px-md py-sm rounded bg-kds-surface text-kds-on-surface-variant border border-kds-border hover:bg-kds-surface-raised transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Tandoor</span>
+            </button>
+            <button type="button" data-filter="hot" class="avail-filter px-md py-sm rounded bg-kds-surface text-kds-on-surface-variant border border-kds-border hover:bg-kds-surface-raised transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Hot kitchen</span>
+            </button>
+            <button type="button" data-filter="soldout" class="avail-filter inline-flex items-center gap-xs px-md py-sm rounded bg-kds-amber-surface text-kds-amber-text border border-kds-amber-border hover:bg-kds-surface-raised transition-colors duration-state-change">
+              <span class="w-sm h-sm rounded-full bg-kds-amber-border" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Sold out (1)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmation Status Message (Success State) -->
+        <div id="save-success-banner" role="status" class="rounded border border-primary-container bg-kds-green-badge px-md py-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-kds-green-text" aria-hidden="true">check_circle</span>
+            <span id="save-success-text" data-design-text-token="title-md" class="font-title text-title-md text-kds-green-text">Paneer tikka is sold out on the guest menu.</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-kds-on-surface-variant tabular-nums">Saved 8:18 PM</span>
+        </div>
+
+        <!-- Save-Failed Fallback Banner (Supported in DOM, hidden in successful frame) -->
+        <div id="save-error-banner" hidden role="alert" class="rounded border border-kds-amber-border bg-kds-amber-surface px-md py-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-kds-amber-text" aria-hidden="true">error</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-kds-amber-text">Could not save change. Last confirmed availability is still shown.</span>
+          </div>
+          <button type="button" id="retry-save-btn" class="px-md py-xs rounded bg-kds-surface border border-kds-amber-border text-kds-amber-text">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Retry</span>
+          </button>
+        </div>
+
+        <!-- Prepared Menu Items List -->
+        <div class="flex flex-col gap-sm">
+
+          <!-- ROW 1 (SELECTED): Paneer tikka · Tandoor · Sold out -->
+          <article data-dish="paneer tikka" data-station="tandoor" data-status="soldout" aria-selected="true" class="dish-row rounded-md border-2 border-primary-container bg-kds-surface-raised px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-baseline gap-md">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-kds-on-surface">Paneer tikka</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Tandoor</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-kds-on-surface-variant tabular-nums">Updated by Arjun at 8:18 PM</span>
+            </div>
+
+            <div class="flex items-center gap-md shrink-0">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-kds-amber-surface border border-kds-amber-border text-kds-amber-text">
+                <span class="w-sm h-sm rounded-full bg-kds-amber-border" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Sold out</span>
+              </span>
+              <button type="button" class="px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Restore availability</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ROW 2: Chicken tikka · Tandoor · Available -->
+          <article data-dish="chicken tikka" data-station="tandoor" data-status="available" class="dish-row rounded-md border border-kds-border bg-kds-surface px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-baseline gap-md">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-kds-on-surface">Chicken tikka</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Tandoor</span>
+            </div>
+
+            <div class="flex items-center gap-md shrink-0">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-kds-green-badge border border-primary-container text-kds-green-text">
+                <span class="w-sm h-sm rounded-full bg-kds-green-text" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Available</span>
+              </span>
+              <button type="button" class="px-lg py-sm rounded bg-kds-surface-raised border border-kds-border text-kds-on-surface hover:bg-kds-amber-surface hover:border-kds-amber-border hover:text-kds-amber-text transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark sold out</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ROW 3: Garlic naan · Tandoor · Available -->
+          <article data-dish="garlic naan" data-station="tandoor" data-status="available" class="dish-row rounded-md border border-kds-border bg-kds-surface px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-baseline gap-md">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-kds-on-surface">Garlic naan</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Tandoor</span>
+            </div>
+
+            <div class="flex items-center gap-md shrink-0">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-kds-green-badge border border-primary-container text-kds-green-text">
+                <span class="w-sm h-sm rounded-full bg-kds-green-text" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Available</span>
+              </span>
+              <button type="button" class="px-lg py-sm rounded bg-kds-surface-raised border border-kds-border text-kds-on-surface hover:bg-kds-amber-surface hover:border-kds-amber-border hover:text-kds-amber-text transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark sold out</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ROW 4: Butter chicken · Hot kitchen · Available -->
+          <article data-dish="butter chicken" data-station="hot" data-status="available" class="dish-row rounded-md border border-kds-border bg-kds-surface px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-baseline gap-md">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-kds-on-surface">Butter chicken</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Hot kitchen</span>
+            </div>
+
+            <div class="flex items-center gap-md shrink-0">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-kds-green-badge border border-primary-container text-kds-green-text">
+                <span class="w-sm h-sm rounded-full bg-kds-green-text" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Available</span>
+              </span>
+              <button type="button" class="px-lg py-sm rounded bg-kds-surface-raised border border-kds-border text-kds-on-surface hover:bg-kds-amber-surface hover:border-kds-amber-border hover:text-kds-amber-text transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark sold out</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ROW 5: Dal makhani · Hot kitchen · Available -->
+          <article data-dish="dal makhani" data-station="hot" data-status="available" class="dish-row rounded-md border border-kds-border bg-kds-surface px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-baseline gap-md">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-kds-on-surface">Dal makhani</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Hot kitchen</span>
+            </div>
+
+            <div class="flex items-center gap-md shrink-0">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-kds-green-badge border border-primary-container text-kds-green-text">
+                <span class="w-sm h-sm rounded-full bg-kds-green-text" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Available</span>
+              </span>
+              <button type="button" class="px-lg py-sm rounded bg-kds-surface-raised border border-kds-border text-kds-on-surface hover:bg-kds-amber-surface hover:border-kds-amber-border hover:text-kds-amber-text transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark sold out</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- ROW 6: Jeera rice · Hot kitchen · Available -->
+          <article data-dish="jeera rice" data-station="hot" data-status="available" class="dish-row rounded-md border border-kds-border bg-kds-surface px-lg py-md flex items-center justify-between gap-md">
+            <div class="flex items-baseline gap-md">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-kds-on-surface">Jeera rice</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Hot kitchen</span>
+            </div>
+
+            <div class="flex items-center gap-md shrink-0">
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-sm bg-kds-green-badge border border-primary-container text-kds-green-text">
+                <span class="w-sm h-sm rounded-full bg-kds-green-text" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Available</span>
+              </span>
+              <button type="button" class="px-lg py-sm rounded bg-kds-surface-raised border border-kds-border text-kds-on-surface hover:bg-kds-amber-surface hover:border-kds-amber-border hover:text-kds-amber-text transition-colors duration-state-change whitespace-nowrap">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Mark sold out</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Selected Dish Detail Panel (Paneer tikka · Sold out) -->
+      <aside aria-label="Selected dish availability" class="rounded-md border border-kds-border bg-kds-surface p-xl flex flex-col justify-between gap-xl">
+        <div class="flex flex-col gap-lg">
+
+          <!-- Dish Header -->
+          <div class="flex flex-col gap-sm border-b border-kds-border pb-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Tandoor</span>
+            <h1 data-design-text-token="display-brand" class="font-display text-display-brand text-kds-on-surface">Paneer tikka</h1>
+            <div>
+              <span class="inline-flex items-center gap-sm px-md py-xs rounded-sm bg-kds-amber-surface border border-kds-amber-border text-kds-amber-text">
+                <span class="w-sm h-sm rounded-full bg-kds-amber-border" aria-hidden="true"></span>
+                <span data-design-text-token="title-md" class="font-title text-title-md">Sold out for new orders</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Last Change Metadata -->
+          <div class="rounded border border-kds-border bg-kds-surface-raised p-md flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Last change</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-kds-on-surface tabular-nums">8:18 PM</span>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-kds-on-surface-variant">Updated by</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-kds-on-surface">Arjun</span>
+            </div>
+          </div>
+
+          <!-- Accepted Orders Explanation -->
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-kds-on-surface">Already accepted tickets</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-kds-on-surface-variant text-pretty">
+              Orders the kitchen already accepted remain on their tickets. Contact the waiter if an accepted dish can no longer be fulfilled.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Prominent Restore Action -->
+        <div class="border-t border-kds-border pt-lg flex flex-col gap-md">
+          <button type="button" class="w-full py-md px-lg rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg">Restore availability</span>
+          </button>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-kds-on-surface-variant text-center">Takes effect immediately on the guest menu.</span>
+        </div>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('dish-search-input');
+      var filterBtns = document.querySelectorAll('.avail-filter');
+      var rows = document.querySelectorAll('.dish-row');
+      var activeFilter = 'all';
+
+      function applyFilters() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        rows.forEach(function (row) {
+          var dish = row.getAttribute('data-dish') || '';
+          var station = row.getAttribute('data-station') || '';
+          var status = row.getAttribute('data-status') || '';
+          var matchFilter = activeFilter === 'all' || (activeFilter === 'soldout' ? status === 'soldout' : station === activeFilter);
+          var matchQuery = !q || dish.indexOf(q) !== -1;
+          row.hidden = !(matchFilter && matchQuery);
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            if (b === btn) {
+              b.className = 'avail-filter px-md py-sm rounded bg-primary text-on-primary border border-primary-container transition-colors duration-state-change';
+            } else if (b.getAttribute('data-filter') === 'soldout') {
+              b.className = 'avail-filter inline-flex items-center gap-xs px-md py-sm rounded bg-kds-amber-surface text-kds-amber-text border border-kds-amber-border hover:bg-kds-surface-raised transition-colors duration-state-change';
+            } else {
+              b.className = 'avail-filter px-md py-sm rounded bg-kds-surface text-kds-on-surface-variant border border-kds-border hover:bg-kds-surface-raised transition-colors duration-state-change';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

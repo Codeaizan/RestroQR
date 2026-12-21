@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shift Reconciliation — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- 3-Column Counter Workspace: Slim Left Rail (212px) | Shift Reconciliation Ledger (1fr) | Selected Exception Panel (340px) -->
+  <div class="grid grid-cols-[212px_1fr_340px] min-h-[1024px] bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SLIM LEFT RAIL (Shift report active) -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Wordmark -->
+        <div class="flex flex-col gap-xs px-sm pt-xs">
+          <span data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">restroQR</span>
+            <span class="w-xs h-xs rounded-full bg-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Counter</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Counter navigation" class="flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-amber-container text-on-amber-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Shift report</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Signed-in Operator & Shift Context -->
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm px-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dinner service</span>
+          <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Manager</span>
+          </span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">11:00 PM · Shift closing</span>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN SHIFT RECONCILIATION WORKSPACE -->
+    <main class="flex flex-col min-w-0 bg-surface p-lg gap-md">
+
+      <!-- Header & Reporting Period -->
+      <header class="flex items-center justify-between gap-md border-b border-outline-variant pb-md">
+        <div class="flex items-baseline gap-md">
+          <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface whitespace-nowrap">Shift Reconciliation</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant whitespace-nowrap">Tamarind House · End-of-shift report</span>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <div class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface-container-low border border-outline-variant whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">Dinner · 5:00 PM–11:00 PM</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums whitespace-nowrap">Sun, Dec 20</span>
+        </div>
+      </header>
+
+      <!-- Compact Totals Strip -->
+      <section aria-label="Shift totals" class="flex flex-col gap-sm">
+        <div class="grid grid-cols-3 rounded-md border border-outline-variant bg-surface-container-lowest divide-x divide-outline-variant">
+          <!-- Settled sales -->
+          <div class="p-md flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Confirmed payments applied to bills</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹17,760</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Settled sales</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">UPI ₹8,260 · Card ₹5,980 · Cash ₹3,520</span>
+          </div>
+
+          <!-- Extra collections -->
+          <div class="p-md flex flex-col gap-xs bg-amber-tint/40">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Confirmed extra collections</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-amber tabular-nums">₹1,240</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-amber">Separate from sales</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Duplicate UPI credit awaiting refund</span>
+          </div>
+
+          <!-- Outstanding bills -->
+          <div class="p-md flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Outstanding bills (3 visits)</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-amber tabular-nums">₹2,690</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-amber">Unpaid</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">T15 ₹1,240 UPI · T06 ₹590 UPI · T08 ₹860 cash</span>
+          </div>
+        </div>
+
+        <!-- Secondary Strip: Adjustments & Refunds -->
+        <div class="grid grid-cols-2 rounded-md border border-outline-variant bg-surface-container-low divide-x divide-outline-variant">
+          <div class="px-md py-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Approved adjustments</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹80 voids · ₹120 discounts</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Already reflected in bills — do not subtract again</span>
+          </div>
+
+          <div class="px-md py-sm flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Refunds issued</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹0</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Refunds awaiting action</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-container text-on-amber-container tabular-nums">
+                <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">₹1,240</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exception Ledger -->
+      <section aria-label="Exception ledger" class="flex flex-col gap-md flex-1">
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <div class="flex items-baseline gap-sm">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Exception ledger</h2>
+            <span id="ledger-count" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">6 items</span>
+          </div>
+
+          <!-- Ledger Filters -->
+          <div class="flex items-center gap-xs flex-wrap" role="tablist" aria-label="Exception ledger filters">
+            <button type="button" data-filter="all" class="ledger-filter px-md py-xs rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All exceptions</span>
+            </button>
+            <button type="button" data-filter="unpaid" class="ledger-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Unpaid</span>
+            </button>
+            <button type="button" data-filter="refund" class="ledger-filter inline-flex items-center gap-xs px-md py-xs rounded bg-amber-tint border border-amber text-on-amber-container hover:bg-amber-container transition-colors duration-state-change">
+              <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Refund review</span>
+            </button>
+            <button type="button" data-filter="adjustments" class="ledger-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Voids and discounts</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Ledger Table -->
+        <div class="rounded-md border border-outline-variant bg-surface-container-lowest">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="py-sm px-sm font-label text-label-sm text-on-surface-variant">Time</th>
+                <th scope="col" class="py-sm px-sm font-label text-label-sm text-on-surface-variant">Bill / Table</th>
+                <th scope="col" class="py-sm px-sm font-label text-label-sm text-on-surface-variant text-right">Amount</th>
+                <th scope="col" class="py-sm px-sm font-label text-label-sm text-on-surface-variant">Reason</th>
+                <th scope="col" class="py-sm px-sm font-label text-label-sm text-on-surface-variant">Status</th>
+                <th scope="col" class="py-sm px-sm font-label text-label-sm text-on-surface-variant">Staff owner</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <!-- ROW 1 (SELECTED): Tables 12 + 13 · Bill TH-1042 -->
+              <tr data-category="refund" class="ledger-row bg-primary-tint/60 cursor-pointer" aria-selected="true">
+                <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap align-top">8:49 PM</td>
+                <td class="py-sm px-sm align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Tables 12 + 13</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bill TH-1042</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm text-right align-top whitespace-nowrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-amber tabular-nums">₹1,240</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Duplicate UPI credit after verified replacement card payment</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <div class="flex flex-col gap-xs items-start">
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant whitespace-nowrap">
+                      <span class="w-xs h-xs rounded-full bg-primary" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Bill Paid</span>
+                    </span>
+                    <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-container text-on-amber-container whitespace-nowrap">
+                      <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Refund: Awaiting action</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Rohan (Manager)</span>
+                </td>
+              </tr>
+
+              <!-- ROW 2: Table 15 · Bill TH-1048 (Unpaid UPI) -->
+              <tr data-category="unpaid" class="ledger-row hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap align-top">8:14 PM</td>
+                <td class="py-sm px-sm align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 15</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bill TH-1048</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm text-right align-top whitespace-nowrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹1,240</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Pending UPI verification</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-tint text-on-amber-container border border-amber whitespace-nowrap">
+                    <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Unpaid · UPI pending</span>
+                  </span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Maya</span>
+                </td>
+              </tr>
+
+              <!-- ROW 3: Table 08 · Bill TH-1045 (Unpaid Cash) -->
+              <tr data-category="unpaid" class="ledger-row hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap align-top">8:11 PM</td>
+                <td class="py-sm px-sm align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 08</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bill TH-1045</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm text-right align-top whitespace-nowrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹860</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Awaiting cash payment at Counter</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-tint text-on-amber-container border border-amber whitespace-nowrap">
+                    <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Unpaid · Cash at Counter</span>
+                  </span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Counter</span>
+                </td>
+              </tr>
+
+              <!-- ROW 4: Table 06 · Bill TH-1036 (Unpaid Released) -->
+              <tr data-category="unpaid" class="ledger-row hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap align-top">7:48 PM</td>
+                <td class="py-sm px-sm align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 06</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bill TH-1036</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm text-right align-top whitespace-nowrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹590</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Pending UPI · Manager released physical table after guests left</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-tint text-on-amber-container border border-amber whitespace-nowrap">
+                    <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Outstanding · Released</span>
+                  </span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Rohan (Manager)</span>
+                </td>
+              </tr>
+
+              <!-- ROW 5: Table 15 · Bill TH-1048 (Approved Cola Void) -->
+              <tr data-category="adjustments" class="ledger-row hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap align-top">8:16 PM</td>
+                <td class="py-sm px-sm align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 15</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bill TH-1048 · Void</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm text-right align-top whitespace-nowrap">
+                  <div class="flex flex-col items-end">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">−₹80</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">In bill</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Cola void — Cancelled before opening (req. by Maya)</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Approved void</span>
+                  </span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Rohan (Approver)</span>
+                </td>
+              </tr>
+
+              <!-- ROW 6: Table 09 · Bill TH-1031 (Approved Discount) -->
+              <tr data-category="adjustments" class="ledger-row hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant tabular-nums whitespace-nowrap align-top">7:22 PM</td>
+                <td class="py-sm px-sm align-top whitespace-nowrap">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 09</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">Bill TH-1031 · Discount</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm text-right align-top whitespace-nowrap">
+                  <div class="flex flex-col items-end">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">−₹120</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">In bill</span>
+                  </div>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">10% kitchen delay courtesy discount</span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant whitespace-nowrap">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Approved discount</span>
+                  </span>
+                </td>
+                <td class="py-sm px-sm align-top">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Rohan (Approver)</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Shift Handoff Summary -->
+      <section aria-label="Shift handoff summary" class="rounded-md border border-outline-variant bg-surface-container-low p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-md border-b border-outline-variant pb-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-title-lg text-amber" aria-hidden="true">assignment_late</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shift handoff summary</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-amber tabular-nums">Unpaid balances (₹2,690) and outstanding refunds (₹1,240) remain open after handoff</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-x-lg gap-y-xs">
+          <div class="flex items-center justify-between gap-sm py-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">TH-1042 (Tables 12 + 13) · ₹1,240 duplicate UPI refund</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-amber whitespace-nowrap">Rohan (Manager)</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm py-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">TH-1048 (Table 15) · ₹1,240 pending UPI verification</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant whitespace-nowrap">Maya</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm py-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">TH-1045 (Table 08) · ₹860 cash at Counter</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant whitespace-nowrap">Counter</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm py-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">TH-1036 (Table 06) · ₹590 pending UPI (table released)</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant whitespace-nowrap">Rohan (Manager)</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 3. RIGHT-SIDE DETAIL PANEL (Selected: Duplicate UPI credit · Bill TH-1042) -->
+    <aside aria-label="Selected exception details" class="min-h-[1024px] bg-surface-container-low border-l border-outline-variant flex flex-col justify-between p-xl gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+
+        <!-- Panel Header -->
+        <div class="flex flex-col gap-sm border-b border-outline-variant pb-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Bill TH-1042 · Tables 12 + 13</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant">
+              <span class="w-xs h-xs rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Bill Paid</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Duplicate UPI credit</h2>
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-container text-on-amber-container">
+              <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Refund: Awaiting action</span>
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Verified 8:49 PM</span>
+          </div>
+        </div>
+
+        <!-- Original UPI Credit -->
+        <div class="rounded-md border border-amber bg-amber-tint/50 p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Original UPI credit</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-amber tabular-nums">₹1,240</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Pending at 8:34 PM · Incoming credit verified at 8:49 PM</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">UPI Ref ending 8314 · Extra collection</span>
+        </div>
+
+        <!-- Replacement Card Payment -->
+        <div class="rounded-md border border-outline-variant bg-surface-container-lowest p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Replacement card payment</span>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary-tint tabular-nums">₹1,240</span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Verified at Counter at 8:38 PM · Terminal Ref ending 4192</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-tint">Applied to Bill TH-1042 · Bill settled</span>
+        </div>
+
+        <!-- Amount to Refund & Follow-up Owner -->
+        <div class="rounded-md border border-outline-variant bg-surface-container-lowest p-md flex flex-col gap-md">
+          <div class="flex items-baseline justify-between gap-sm border-b border-outline-variant pb-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Amount to refund</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-amber tabular-nums">₹1,240</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Assigned follow-up owner</span>
+            <span id="assigned-owner-value" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Rohan (Manager)</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Preferred return route</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Original UPI (Ref 8314)</span>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+          Open the payment record to review evidence and record the refund. Refunds cannot be issued directly from the shift ledger.
+        </p>
+      </div>
+
+      <!-- Actions Footer -->
+      <div class="border-t border-outline-variant pt-lg flex flex-col gap-sm">
+        <button data-component-id="btn-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Open payment record</span>
+        </button>
+        <button id="assign-followup-btn" data-component-id="btn-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Assign follow-up</span>
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var filterButtons = document.querySelectorAll('.ledger-filter');
+      var rows = document.querySelectorAll('.ledger-row');
+      var countEl = document.getElementById('ledger-count');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            if (b === btn) {
+              b.className = 'ledger-filter px-md py-xs rounded bg-primary text-on-primary transition-colors duration-state-change';
+            } else if (b.getAttribute('data-filter') === 'refund') {
+              b.className = 'ledger-filter inline-flex items-center gap-xs px-md py-xs rounded bg-amber-tint border border-amber text-on-amber-container hover:bg-amber-container transition-colors duration-state-change';
+            } else {
+              b.className = 'ledger-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change';
+            }
+          });
+
+          var visible = 0;
+          rows.forEach(function (row) {
+            var cat = row.getAttribute('data-category');
+            var show = filter === 'all' || cat === filter;
+            row.hidden = !show;
+            if (show) visible += 1;
+          });
+          if (countEl) {
+            countEl.textContent = visible + (visible === 1 ? ' item' : ' items');
+          }
+        });
+      });
+
+      var assignBtn = document.getElementById('assign-followup-btn');
+      var ownerEl = document.getElementById('assigned-owner-value');
+      var owners = ['Rohan (Manager)', 'Ananya (Duty Manager)', 'Counter Lead'];
+      var idx = 0;
+      if (assignBtn && ownerEl) {
+        assignBtn.addEventListener('click', function () {
+          idx = (idx + 1) % owners.length;
+          ownerEl.textContent = owners[idx];
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

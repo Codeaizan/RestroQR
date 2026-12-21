@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Tables — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- 3-Column Counter Workspace: Slim Left Rail (212px) | Interactive Floor Plan (1fr) | Join Tables Panel (340px) -->
+  <div class="grid grid-cols-[212px_1fr_340px] min-h-[1024px] bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SLIM LEFT RAIL -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex flex-col gap-xs px-sm pt-xs">
+          <span data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">restroQR</span>
+            <span class="w-xs h-xs rounded-full bg-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Counter</span>
+          </div>
+        </div>
+
+        <nav aria-label="Counter navigation" class="flex flex-col gap-xs">
+          <a href="../counter-floor-plan/CounterFloorPlan.html" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">table_restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="../payments/Payments.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+          </a>
+          <a href="../menu-management/MenuManagement.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu</span>
+          </a>
+          <a href="../shift-reconciliation/ShiftReconciliation.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Shift report</span>
+          </a>
+          <a href="../restaurant-settings/RestaurantSettings.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm px-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dinner service</span>
+          <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Counter</span>
+          </span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">20:18 · Join mode</span>
+      </div>
+    </aside>
+
+    <!-- 2. CENTRAL INTERACTIVE FLOOR PLAN -->
+    <main class="flex flex-col min-w-0 bg-surface p-xl gap-lg">
+
+      <!-- Mode Header & Map Instruction -->
+      <header class="flex flex-col gap-sm border-b border-outline-variant pb-md">
+        <div class="flex items-center justify-between gap-lg flex-wrap">
+          <div class="flex items-center gap-md">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Join Tables</h1>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">join_inner</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">Party of 5</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-md" aria-label="Table status legend">
+            <span class="inline-flex items-center gap-xs">
+              <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Available</span>
+            </span>
+            <span class="inline-flex items-center gap-xs">
+              <span class="w-sm h-sm rounded-full bg-neutral-30" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Occupied (unavailable)</span>
+            </span>
+            <span class="inline-flex items-center gap-xs">
+              <span class="w-sm h-sm rounded-full bg-clay" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Needs cleaning</span>
+            </span>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Select available tables that staff can seat together.
+        </p>
+      </header>
+
+      <!-- Interactive 2D Architectural Floor Plan -->
+      <section aria-label="Interactive restaurant floor plan" class="flex-1 bg-surface-container rounded-md border-2 border-neutral-30 p-lg grid grid-cols-[1fr_240px] gap-lg">
+
+        <!-- LEFT ROOM: MAIN DINING ROOM -->
+        <div class="bg-surface-container-low rounded border border-outline-variant p-lg flex flex-col justify-between gap-md min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-baseline gap-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Main Dining Room</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">14 tables</span>
+            </div>
+            <div class="flex items-center gap-sm px-sm py-xs rounded bg-surface-container-high border border-outline-variant">
+              <span class="material-symbols-outlined text-title-md text-on-surface" aria-hidden="true">desk</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Host stand</span>
+            </div>
+          </div>
+
+          <!-- Row 1: Booths 1 & 2, Round 2-tops 3 & 4 -->
+          <div class="grid grid-cols-4 gap-md items-center">
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 1</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 seats · Booth</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Occupied</span>
+            </button>
+
+            <button type="button" onclick="toggleTableSelection(&#39;table2&#39;, 6, this)" class="table-btn w-full px-sm py-sm rounded bg-primary-tint border border-primary flex flex-col items-center gap-xs text-center hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 2</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint tabular-nums">6 seats · Booth</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </button>
+
+            <button type="button" onclick="toggleTableSelection(&#39;table3&#39;, 2, this)" class="table-btn w-24 h-24 mx-auto rounded-full bg-primary-tint border border-primary flex flex-col items-center justify-center gap-xs p-xs text-center hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 3</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint tabular-nums">2 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </button>
+
+            <button type="button" disabled class="w-24 h-24 mx-auto rounded-full bg-clay-tint border border-clay flex flex-col items-center justify-center gap-xs p-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-clay-container tabular-nums">Table 4</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-clay-container tabular-nums">2 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-clay">Needs cleaning</span>
+            </button>
+          </div>
+
+          <!-- Aisle -->
+          <div class="border-y border-dashed border-outline-variant py-xs flex items-center justify-between px-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Main aisle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Kitchen pass →</span>
+          </div>
+
+          <!-- Row 2: Tables 7, 8, 9, 10 -->
+          <div class="grid grid-cols-4 gap-md items-center">
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 7</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Occupied</span>
+            </button>
+
+            <button type="button" onclick="toggleTableSelection(&#39;table8&#39;, 4, this)" class="table-btn w-full px-sm py-sm rounded bg-primary-tint border border-primary flex flex-col items-center gap-xs text-center hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 8</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </button>
+
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-clay-tint border border-clay flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-clay-container tabular-nums">Table 9</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-clay-container tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-clay">Needs cleaning</span>
+            </button>
+
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 10</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Occupied</span>
+            </button>
+          </div>
+
+          <!-- Row 3: Tables 11, 12, 13, and Table 14 (2 seats (-2)) -->
+          <div class="grid grid-cols-4 gap-md items-center">
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-surface-container border border-dashed border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-variant tabular-nums">Table 11</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Out of service</span>
+            </button>
+
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 12</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 seats (+2)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Occupied</span>
+            </button>
+
+            <button type="button" disabled class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 13</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Occupied</span>
+            </button>
+
+            <!-- Table 14: 2 live seats because 2 chairs are on loan -->
+            <button type="button" onclick="toggleTableSelection(&#39;table14&#39;, 2, this)" class="table-btn w-full px-sm py-sm rounded bg-primary-tint border border-primary flex flex-col items-center gap-xs text-center hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 14</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint tabular-nums">2 seats (−2)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT ROOM: VERANDA (Tables 16 + 17 in Shared Selection Outline, Table 22 Occupied) -->
+        <div class="bg-surface-container-low rounded border border-outline-variant p-md flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs border-b border-outline-variant pb-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Veranda</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Garden edge</span>
+          </div>
+
+          <div class="flex flex-col justify-around flex-1 gap-md">
+            <!-- Table 15 (Available) -->
+            <button type="button" onclick="toggleTableSelection(&#39;table15&#39;, 2, this)" class="table-btn w-24 h-24 mx-auto rounded-full bg-primary-tint border border-primary flex flex-col items-center justify-center gap-xs p-xs text-center hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 15</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint tabular-nums">2 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </button>
+
+            <!-- SHARED SELECTION OUTLINE: Tables 16 + 17 -->
+            <div id="veranda-shared-outline" class="rounded-md border-2 border-primary bg-primary-tint/50 p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-xs px-xs">
+                <span id="shared-outline-label" data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums whitespace-nowrap">Tables 16 + 17</span>
+                <span id="shared-outline-seats" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint tabular-nums whitespace-nowrap">6 seats</span>
+              </div>
+
+              <!-- Table 16 (Selected: 4 live seats, Available) -->
+              <button id="map-table16" type="button" onclick="toggleTableSelection(&#39;table16&#39;, 4, this)" aria-pressed="true" class="w-full px-sm py-sm rounded bg-surface-container-lowest border-2 border-primary flex flex-col items-center gap-xs text-center transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 16</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">4 live seats</span>
+                <span id="status-table16" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available · Selected</span>
+              </button>
+
+              <!-- Table 17 (Selected: 2 live seats, Available) -->
+              <button id="map-table17" type="button" onclick="toggleTableSelection(&#39;table17&#39;, 2, this)" aria-pressed="true" class="w-full px-sm py-sm rounded bg-surface-container-lowest border-2 border-primary flex flex-col items-center gap-xs text-center transition-colors duration-state-change">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 17</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">2 live seats</span>
+                <span id="status-table17" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Available · Selected</span>
+              </button>
+            </div>
+
+            <!-- Table 22 (Occupied, unavailable for selection) -->
+            <button type="button" disabled aria-disabled="true" class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center opacity-75 cursor-not-allowed">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 22</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Occupied · Unavailable</span>
+            </button>
+          </div>
+
+          <div class="border-t border-dashed border-outline-variant pt-xs text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Archway to Main Room</span>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 3. RIGHT PANEL: JOIN TABLES FOR ONE PARTY -->
+    <aside aria-label="Join tables for one party" class="min-h-[1024px] bg-surface-container-lowest border-l border-outline-variant flex flex-col justify-between p-lg gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+
+        <!-- Panel Header -->
+        <div class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Join tables for one party</h2>
+          <p id="selection-summary-line" data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">
+            5 guests · 6 live seats selected
+          </p>
+        </div>
+
+        <!-- Stale Selection Alert (hidden unless another staff member changes a table before confirmation) -->
+        <div id="stale-selection-alert" hidden role="alert" class="rounded bg-amber-tint border border-amber p-md flex flex-col gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-amber-container">Selection changed</span>
+          <span id="stale-selection-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container">
+            Another staff member updated a selected table. Review the selection before opening the visit.
+          </span>
+        </div>
+
+        <!-- Joined Group Result -->
+        <div class="rounded-md bg-primary-tint border border-primary p-md flex flex-col gap-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Joined table group</span>
+          <span id="joined-result-label" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Tables 16 + 17</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint text-pretty">
+            Shares one visit, one guest code, and one bill. Kitchen and waiter screens show both physical table numbers.
+          </p>
+        </div>
+
+        <!-- Selected Tables List with Individual Remove Actions -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Selected tables</span>
+          <ul id="selected-tables-list" class="flex flex-col gap-sm">
+            <li id="row-table16" class="rounded border border-outline-variant bg-surface-container-low px-md py-sm flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 16</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">4 live seats · Veranda</span>
+              </div>
+              <button type="button" onclick="removeSelectedTable(&#39;table16&#39;)" aria-label="Remove Table 16" class="min-w-11 min-h-11 px-sm inline-flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Remove</span>
+              </button>
+            </li>
+
+            <li id="row-table17" class="rounded border border-outline-variant bg-surface-container-low px-md py-sm flex items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Table 17</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">2 live seats · Veranda</span>
+              </div>
+              <button type="button" onclick="removeSelectedTable(&#39;table17&#39;)" aria-label="Remove Table 17" class="min-w-11 min-h-11 px-sm inline-flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Remove</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Guest Code Revealed Only After Visit Opens -->
+        <div id="visit-opened-banner" hidden role="status" class="rounded-md bg-primary-tint border-2 border-primary p-md flex flex-col gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-tint">Visit opened for Tables 16 + 17</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint">Both tables are now Occupied.</span>
+          <div class="pt-xs flex items-baseline justify-between gap-sm border-t border-primary/20">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-tint">Guest join code</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">TH-4829</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Confirmation Actions -->
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+        <button id="open-visit-btn" type="button" onclick="openJoinedVisit()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+          <span id="open-visit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Open visit for Tables 16 + 17</span>
+        </button>
+        <a href="../counter-floor-plan/CounterFloorPlan.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-11 inline-flex items-center justify-center px-lg py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </a>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    const selectedTables = new Map([
+      ['table16', { num: 16, seats: 4, room: 'Veranda' }],
+      ['table17', { num: 17, seats: 2, room: 'Veranda' }],
+    ]);
+
+    function renderSelectionPanel() {
+      const list = document.getElementById('selected-tables-list');
+      list.innerHTML = '';
+
+      let totalSeats = 0;
+      const nums = [];
+      for (const [key, info] of selectedTables.entries()) {
+        totalSeats += info.seats;
+        nums.push(info.num);
+
+        const li = document.createElement('li');
+        li.className = 'rounded border border-outline-variant bg-surface-container-low px-md py-sm flex items-center justify-between gap-sm';
+        li.innerHTML = `
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface tabular-nums">Table ${info.num}</span>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">${info.seats} live seats · ${info.room}</span>
+          </div>
+          <button
+            type="button"
+            onclick="removeSelectedTable('${key}')"
+            aria-label="Remove Table ${info.num}"
+            class="min-w-11 min-h-11 px-sm inline-flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
+          >
+            <span class="font-label text-label-md">Remove</span>
+          </button>
+        `;
+        list.appendChild(li);
+      }
+
+      nums.sort((a, b) => a - b);
+      const groupLabel = nums.length > 0 ? `Tables ${nums.join(' + ')}` : 'No tables selected';
+      document.getElementById('selection-summary-line').textContent = `5 guests · ${totalSeats} live seats selected`;
+      document.getElementById('joined-result-label').textContent = groupLabel;
+      document.getElementById('open-visit-label').textContent = nums.length >= 2
+        ? `Open visit for ${groupLabel}`
+        : 'Select at least 2 tables';
+      document.getElementById('open-visit-btn').disabled = nums.length < 2 || totalSeats < 5;
+    }
+
+    function removeSelectedTable(key) {
+      selectedTables.delete(key);
+      const mapBtn = document.getElementById(`map-${key}`);
+      if (mapBtn) {
+        mapBtn.setAttribute('aria-pressed', 'false');
+        mapBtn.classList.remove('bg-surface-container-lowest', 'border-2');
+        mapBtn.classList.add('bg-primary-tint', 'border');
+        const statusEl = document.getElementById(`status-${key}`);
+        if (statusEl) statusEl.textContent = 'Available';
+      }
+      renderSelectionPanel();
+    }
+
+    function toggleTableSelection(key, seats, btn) {
+      if (selectedTables.has(key)) {
+        removeSelectedTable(key);
+        return;
+      }
+      const num = parseInt(key.replace('table', ''), 10);
+      const room = num >= 15 ? 'Veranda' : 'Main Dining Room';
+      selectedTables.set(key, { num, seats, room });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.remove('bg-primary-tint');
+      btn.classList.add('bg-surface-container-lowest', 'border-2');
+      renderSelectionPanel();
+    }
+
+    function openJoinedVisit() {
+      if (document.getElementById('open-visit-btn').disabled) return;
+      document.getElementById('status-table16').textContent = 'Occupied';
+      document.getElementById('status-table17').textContent = 'Occupied';
+      document.getElementById('visit-opened-banner').hidden = false;
+      document.getElementById('open-visit-btn').disabled = true;
+    }
+  </script>
+
+
+</body></html>

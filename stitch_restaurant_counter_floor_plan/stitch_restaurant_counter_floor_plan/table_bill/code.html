@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Bill — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface relative pb-56" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Header with Tables 16 + 17 and Running bill status -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-start justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Table Bill</h1>
+        <div class="flex items-center gap-sm flex-wrap">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tables 16 + 17</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Shared visit · One bill</span>
+        </div>
+      </div>
+      <span data-component-id="badge-status-available" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant shrink-0">
+        <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Running bill</span>
+      </span>
+    </header>
+
+    <!-- Ordered Rounds -->
+    <main class="flex-1 flex flex-col gap-md px-lg py-md">
+
+      <!-- Round 1 · Compact / Collapsed by default -->
+      <section aria-label="Round 1" class="rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+        <button type="button" onclick="toggleRound(&#39;round-1-body&#39;, &#39;round-1-icon&#39;)" aria-expanded="false" class="w-full min-h-11 px-md py-md flex items-center justify-between gap-md text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Round 1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Placed by waiter Maya</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹540</span>
+            <span id="round-1-icon" class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+          </div>
+        </button>
+
+        <div id="round-1-body" hidden class="border-t border-outline-variant bg-surface-container-lowest px-md py-sm flex flex-col divide-y divide-outline-variant">
+          <div class="py-sm flex items-start justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">1 × Full paneer tikka</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mild spice · Extra mint dip</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹380</span>
+          </div>
+          <div class="py-sm flex items-start justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">2 × Packaged Cola</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">₹80 each</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹160</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Round 2 · Expanded by default -->
+      <section aria-label="Round 2" class="rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden">
+        <button type="button" onclick="toggleRound(&#39;round-2-body&#39;, &#39;round-2-icon&#39;)" aria-expanded="true" class="w-full min-h-11 px-md py-md flex items-center justify-between gap-md text-left bg-surface-container-low hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Round 2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Placed by a guest</span>
+          </div>
+          <div class="flex items-center gap-sm shrink-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹1,430</span>
+            <span id="round-2-icon" class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_less</span>
+          </div>
+        </button>
+
+        <div id="round-2-body" class="border-t border-outline-variant px-md py-xs flex flex-col divide-y divide-outline-variant">
+          <div class="py-sm flex items-start justify-between gap-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">1 × Butter chicken</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹480</span>
+          </div>
+          <div class="py-sm flex items-start justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">2 × Garlic naan</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">₹95 each</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹190</span>
+          </div>
+          <div class="py-sm flex items-start justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">1 × Full paneer tikka</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mild spice · Extra mint dip</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹400</span>
+          </div>
+          <div class="py-sm flex items-start justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">1 × Full paneer tikka</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hot spice</span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums shrink-0">₹360</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Running Total, Request Bill Action & Persistent Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto flex flex-col">
+
+      <div class="bg-surface-container-lowest border-t border-outline-variant px-lg py-md flex flex-col gap-sm">
+        <div class="flex items-baseline justify-between gap-md">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Running total</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹1,970</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+          Your waiter will review the bill before you choose how to pay.
+        </p>
+
+        <div id="request-bill-wrap">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="requestBill()" class="w-full min-h-12 inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request bill</span>
+          </button>
+        </div>
+
+        <div id="bill-requested-state" hidden role="status" class="rounded-md bg-primary-tint border border-primary p-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-tint">Bill requested · Waiter notified</span>
+        </div>
+      </div>
+
+      <!-- Persistent Guest Navigation (Bill active) -->
+      <nav aria-label="Guest navigation" class="bg-surface-container-lowest border-t border-outline-variant grid grid-cols-3 h-16">
+        <a href="../guest-menu/GuestMenu.html" class="min-h-11 flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Menu</span>
+        </a>
+        <a href="#bill" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-xs text-primary">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Bill</span>
+        </a>
+        <a href="#help" class="min-h-11 flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">support_agent</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Help</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleRound(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      const isHidden = body.hidden;
+      body.hidden = !isHidden;
+      icon.textContent = isHidden ? 'expand_less' : 'expand_more';
+    }
+
+    function requestBill() {
+      document.getElementById('request-bill-wrap').hidden = true;
+      document.getElementById('bill-requested-state').hidden = false;
+    }
+  </script>
+
+
+</body></html>

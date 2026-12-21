@@ -1,0 +1,9 @@
+node_modules
+.next
+.next-browser
+.restroqr
+.env*
+stitch_restaurant_counter_floor_plan
+test-results
+playwright-report
+*.tsbuildinfo

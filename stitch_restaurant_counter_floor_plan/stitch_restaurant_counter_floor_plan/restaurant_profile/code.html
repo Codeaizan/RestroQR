@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Profile — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- Counter Workspace: Slim Left Rail (212px) | Restaurant Profile Content (1fr) -->
+  <div class="grid grid-cols-[212px_1fr] min-h-[1024px] bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SLIM LEFT RAIL (Settings active) -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex flex-col gap-xs px-sm pt-xs">
+          <span data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">restroQR</span>
+            <span class="w-xs h-xs rounded-full bg-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Counter</span>
+          </div>
+        </div>
+
+        <nav aria-label="Counter navigation" class="flex flex-col gap-xs">
+          <a href="../counter-floor-plan/CounterFloorPlan.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="../payments/Payments.html" class="flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-amber-container text-on-amber-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+            </span>
+          </a>
+          <a href="../menu-management/MenuManagement.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu</span>
+          </a>
+          <a href="../shift-reconciliation/ShiftReconciliation.html" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Shift report</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm px-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface whitespace-nowrap">Dinner service</span>
+          <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Manager</span>
+          </span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Asha Sharma</span>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN SETTINGS WORKSPACE -->
+    <main class="flex flex-col min-w-0 bg-surface p-xl gap-lg">
+
+      <!-- Page Header & Settings Navigation -->
+      <header class="flex flex-col gap-md border-b border-outline-variant pb-md">
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <div class="flex items-baseline gap-md">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Restaurant Profile</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tamarind House · Ludhiana deployment</span>
+          </div>
+
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded bg-surface-container-low border border-outline-variant">
+            <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Signed in: Asha Sharma · Manager</span>
+          </div>
+        </div>
+
+        <nav aria-label="Settings sections" class="flex items-center gap-xs flex-wrap">
+          <a href="#restaurant-profile" aria-current="page" class="px-md py-xs rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Restaurant profile</span>
+          </a>
+          <a href="../restaurant-settings/RestaurantSettings.html" class="px-md py-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Staff</span>
+          </a>
+          <a href="../edit-floor-plan/EditFloorPlan.html" class="inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+          <a href="../merchant-upi-settings/MerchantUpiSettings.html" class="inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </nav>
+      </header>
+
+      <!-- Two-Column Body: Editable Profile Form (Left) | Two Compact Live Previews (Right) -->
+      <div class="grid grid-cols-[1fr_420px] gap-xl items-start flex-1">
+
+        <!-- LEFT COLUMN: EDITABLE PROFILE FORM -->
+        <form id="profile-form" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-xl flex flex-col gap-md" onsubmit="event.preventDefault(); saveProfile();">
+
+          <!-- Display Name & Location -->
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="display-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Restaurant display name</label>
+              <input id="display-name" type="text" value="Tamarind House" oninput="syncPreviews()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="location-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Location display name</label>
+              <input id="location-name" type="text" value="Ludhiana" oninput="syncPreviews()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+          </div>
+
+          <!-- Logo Row -->
+          <div class="flex items-center justify-between gap-md rounded bg-surface-container-low border border-outline-variant px-md py-sm">
+            <div class="flex items-center gap-md">
+              <div id="logo-thumb" class="px-md py-xs rounded bg-surface-container-lowest border border-outline-variant">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Tamarind House</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Wordmark logo</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Shown on guest menu &amp; receipts</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs">
+              <button type="button" class="min-h-11 px-md py-xs rounded bg-surface-container-lowest border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container">Replace</button>
+              <button type="button" class="min-h-11 px-md py-xs rounded font-label text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface">Remove</button>
+            </div>
+          </div>
+
+          <!-- Short Guest Menu Description -->
+          <div class="flex flex-col gap-xs">
+            <label for="menu-desc" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Short guest menu description</label>
+            <input id="menu-desc" type="text" value="Indian kitchen &amp; tandoor." oninput="syncPreviews()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <!-- Contact & Address (with receipt indicator) -->
+          <div class="grid grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <label for="restaurant-address" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Address</label>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Shown on receipts</span>
+              </div>
+              <input id="restaurant-address" type="text" value="142 Sarabha Nagar Main Rd, Ludhiana 141001" oninput="syncPreviews()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <label for="restaurant-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Contact phone</label>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-tint">Shown on receipts</span>
+              </div>
+              <input id="restaurant-phone" type="text" value="+91 98150 00142" oninput="syncPreviews()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-xs font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+          </div>
+
+          <!-- Brand Accent + Contrast Warning Example -->
+          <div class="flex flex-col gap-xs">
+            <label for="brand-accent-input" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Brand accent</label>
+            <div class="flex items-center justify-between gap-md rounded border border-outline-variant bg-surface-container-low px-md py-sm">
+              <div class="flex items-center gap-sm">
+                <input id="brand-accent-input" type="color" value="#0F5238" onchange="checkAccentContrast(this.value)" class="w-10 h-10 rounded border border-outline-variant bg-surface-container-lowest cursor-pointer">
+                <div class="flex flex-col">
+                  <span id="accent-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Eucalyptus green</span>
+                  <span id="accent-hex" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">#0F5238 · Passes white button text contrast</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant">
+                <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Selected</span>
+              </span>
+            </div>
+            <!-- Warning example for low-contrast accent -->
+            <div class="rounded bg-amber-tint border border-amber px-md py-xs flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-amber shrink-0" aria-hidden="true">warning</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container">
+                Example warning: pale accents (such as light sage or pastel yellow) make white button text hard to read.
+              </span>
+            </div>
+          </div>
+
+          <!-- Receipt Footer (Drafted Unsaved Change) -->
+          <div class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="receipt-footer" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Receipt footer</label>
+              <span id="saved-footer-ref" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Current live text: “Thank you for dining with us.”
+              </span>
+            </div>
+            <input id="receipt-footer" type="text" value="Thank you for visiting Tamarind House." oninput="syncPreviews()" class="w-full min-h-11 rounded border-2 border-amber bg-surface-container-lowest px-md py-xs font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <!-- Form Footer: Unsaved Change Indicator + Save / Discard -->
+          <div class="border-t border-outline-variant pt-md flex items-center justify-between gap-md">
+            <div id="unsaved-pill" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-container text-on-amber-container">
+              <span class="w-sm h-sm rounded-full bg-amber" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1 unsaved change</span>
+            </div>
+
+            <div class="flex items-center gap-sm">
+              <button id="discard-btn" type="button" onclick="discardChanges()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-lg py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Discard change</span>
+              </button>
+              <button id="save-profile-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Save profile</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- RIGHT COLUMN: TWO COMPACT LIVE PREVIEWS -->
+        <aside aria-label="Live previews" class="flex flex-col gap-lg">
+
+          <!-- Preview 1: Guest Menu Header -->
+          <section aria-label="Guest menu header preview" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Guest menu header</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Live preview</span>
+            </div>
+
+            <div class="rounded-md bg-surface border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex flex-col">
+                  <span id="prev-menu-wordmark" data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+                  <span id="prev-menu-location" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tamarind House · Ludhiana</span>
+                </div>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant">
+                  <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Tables 16 + 17</span>
+                </span>
+              </div>
+
+              <p id="prev-menu-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Indian kitchen &amp; tandoor.
+              </p>
+
+              <div class="pt-xs">
+                <span id="prev-menu-cta" class="inline-flex items-center justify-center px-md py-xs rounded bg-primary text-on-primary font-label text-label-md">
+                  View dish
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Preview 2: Receipt Header and Footer -->
+          <section aria-label="Receipt preview" class="rounded-lg bg-surface-container-lowest border border-outline-variant p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Receipt header &amp; footer</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-amber">Preview of future receipts</span>
+            </div>
+
+            <div class="rounded-md bg-surface border border-outline-variant p-md flex flex-col gap-sm">
+              <!-- Receipt Header -->
+              <div class="flex flex-col items-center text-center gap-xs border-b border-dashed border-outline-variant pb-sm">
+                <span id="prev-rcpt-name" data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Tamarind House</span>
+                <span id="prev-rcpt-location" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Ludhiana</span>
+                <span id="prev-rcpt-address" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">142 Sarabha Nagar Main Rd, Ludhiana 141001</span>
+                <span id="prev-rcpt-phone" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">+91 98150 00142</span>
+              </div>
+
+              <!-- Sample Receipt Line -->
+              <div class="py-xs flex items-center justify-between text-on-surface-variant">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Bill TH-1088 · Paid</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹1,970</span>
+              </div>
+
+              <!-- Receipt Footer (Updated Draft) -->
+              <div class="border-t border-dashed border-outline-variant pt-sm text-center">
+                <p id="prev-rcpt-footer" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface font-medium">
+                  Thank you for visiting Tamarind House.
+                </p>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Existing issued receipts keep the details they had when issued.
+            </p>
+          </section>
+
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const savedState = {
+      displayName: 'Tamarind House',
+      locationName: 'Ludhiana',
+      menuDesc: 'Indian kitchen & tandoor.',
+      address: '142 Sarabha Nagar Main Rd, Ludhiana 141001',
+      phone: '+91 98150 00142',
+      footer: 'Thank you for dining with us.',
+    };
+
+    function syncPreviews() {
+      const displayName = document.getElementById('display-name').value.trim() || 'Tamarind House';
+      const locationName = document.getElementById('location-name').value.trim() || 'Ludhiana';
+      const menuDesc = document.getElementById('menu-desc').value.trim();
+      const address = document.getElementById('restaurant-address').value.trim();
+      const phone = document.getElementById('restaurant-phone').value.trim();
+      const footer = document.getElementById('receipt-footer').value.trim();
+
+      document.getElementById('prev-menu-wordmark').textContent = displayName;
+      document.getElementById('prev-menu-location').textContent = `${displayName} · ${locationName}`;
+      document.getElementById('prev-menu-desc').textContent = menuDesc;
+
+      document.getElementById('prev-rcpt-name').textContent = displayName;
+      document.getElementById('prev-rcpt-location').textContent = locationName;
+      document.getElementById('prev-rcpt-address').textContent = address;
+      document.getElementById('prev-rcpt-phone').textContent = phone;
+      document.getElementById('prev-rcpt-footer').textContent = footer;
+
+      const changedCount =
+        (displayName !== savedState.displayName ? 1 : 0) +
+        (locationName !== savedState.locationName ? 1 : 0) +
+        (menuDesc !== savedState.menuDesc ? 1 : 0) +
+        (address !== savedState.address ? 1 : 0) +
+        (phone !== savedState.phone ? 1 : 0) +
+        (footer !== savedState.footer ? 1 : 0);
+
+      const pill = document.getElementById('unsaved-pill');
+      if (changedCount > 0) {
+        pill.hidden = false;
+        pill.querySelector('span:last-child').textContent = changedCount === 1 ? '1 unsaved change' : `${changedCount} unsaved changes`;
+      } else {
+        pill.hidden = true;
+      }
+    }
+
+    function discardChanges() {
+      document.getElementById('display-name').value = savedState.displayName;
+      document.getElementById('location-name').value = savedState.locationName;
+      document.getElementById('menu-desc').value = savedState.menuDesc;
+      document.getElementById('restaurant-address').value = savedState.address;
+      document.getElementById('restaurant-phone').value = savedState.phone;
+      document.getElementById('receipt-footer').value = savedState.footer;
+      syncPreviews();
+    }
+
+    function saveProfile() {
+      savedState.displayName = document.getElementById('display-name').value.trim();
+      savedState.locationName = document.getElementById('location-name').value.trim();
+      savedState.menuDesc = document.getElementById('menu-desc').value.trim();
+      savedState.address = document.getElementById('restaurant-address').value.trim();
+      savedState.phone = document.getElementById('restaurant-phone').value.trim();
+      savedState.footer = document.getElementById('receipt-footer').value.trim();
+      document.getElementById('saved-footer-ref').textContent = `Current live text: “${savedState.footer}”`;
+      syncPreviews();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,649 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Move Chairs — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- Background: Counter Floor Plan (3-Column Workspace) -->
+  <div class="grid grid-cols-[212px_1fr_340px] min-h-[1024px] bg-surface" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SLIM LEFT RAIL -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <div class="flex flex-col gap-xs px-sm pt-xs">
+          <span class="font-display text-display-brand text-on-surface">Tamarind House</span>
+          <div class="flex items-center gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant">restroQR</span>
+            <span class="w-xs h-xs rounded-full bg-outline-variant"></span>
+            <span class="font-label text-label-sm text-on-surface-variant">Counter</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-xs">
+          <div class="flex items-center gap-md px-md py-sm rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">table_restaurant</span>
+            <span class="font-label text-label-lg">Floor plan</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg">receipt_long</span>
+            <span class="font-label text-label-lg">Orders</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg">payments</span>
+            <span class="font-label text-label-lg">Payments</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg">restaurant_menu</span>
+            <span class="font-label text-label-lg">Menu</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg">summarize</span>
+            <span class="font-label text-label-lg">Shift report</span>
+          </div>
+          <div class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg">settings</span>
+            <span class="font-label text-label-lg">Settings</span>
+          </div>
+        </nav>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm px-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span class="font-title text-title-md text-on-surface">Dinner service</span>
+          <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+            <span class="font-label text-label-sm">Counter</span>
+          </span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant tabular-nums">20:15 · 48 seated</span>
+      </div>
+    </aside>
+
+    <!-- 2. CENTRAL FLOOR PLAN WORKSPACE -->
+    <main class="flex flex-col min-w-0 bg-surface p-xl gap-lg">
+      <header class="flex flex-col gap-md border-b border-outline-variant pb-lg">
+        <div class="flex items-center justify-between gap-lg">
+          <div class="flex items-baseline gap-md">
+            <span class="font-display text-headline-lg text-on-surface">Counter Floor Plan</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Main Dining Room &amp; Veranda</span>
+          </div>
+          <div class="inline-flex items-center gap-xs px-md py-sm rounded text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-lg">edit_square</span>
+            <span class="font-label text-label-lg">Edit floor plan</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-lg flex-wrap">
+          <div class="flex items-center gap-md">
+            <div class="flex items-center gap-sm rounded border border-outline-variant bg-surface-container-lowest px-md py-xs">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant">group</span>
+              <span class="font-label text-label-md text-on-surface-variant">Party</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums px-xs">9</span>
+            </div>
+            <div class="inline-flex items-center gap-sm px-lg py-sm rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg">search</span>
+              <span class="font-label text-label-lg">Find a table</span>
+            </div>
+            <span class="h-2xl w-px bg-outline-variant"></span>
+            <div class="inline-flex items-center gap-sm px-md py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant">join_inner</span>
+              <span class="font-label text-label-lg">Join tables</span>
+            </div>
+            <div class="inline-flex items-center gap-sm px-md py-sm rounded bg-primary-tint border border-primary text-on-primary-tint">
+              <span class="material-symbols-outlined text-title-lg">chair</span>
+              <span class="font-label text-label-lg">Move chairs</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-md">
+            <span class="inline-flex items-center gap-xs"><span class="w-sm h-sm rounded-full bg-primary"></span><span class="font-label text-label-md text-on-surface-variant">Available</span></span>
+            <span class="inline-flex items-center gap-xs"><span class="w-sm h-sm rounded-full bg-neutral-30"></span><span class="font-label text-label-md text-on-surface-variant">Occupied</span></span>
+            <span class="inline-flex items-center gap-xs"><span class="w-sm h-sm rounded-full bg-clay"></span><span class="font-label text-label-md text-on-surface-variant">Needs cleaning</span></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Architectural Floor Plan Map -->
+      <section class="flex-1 bg-surface-container rounded-md border-2 border-neutral-30 p-lg grid grid-cols-[1fr_204px] gap-lg relative">
+        <!-- Main Dining Room -->
+        <div class="bg-surface-container-low rounded border border-outline-variant p-lg flex flex-col justify-between gap-md min-w-0">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-baseline gap-sm">
+              <span class="font-title text-title-md text-on-surface">Main Dining Room</span>
+              <span class="font-label text-label-md text-on-surface-variant">14 tables</span>
+            </div>
+            <div class="flex items-center gap-sm px-sm py-xs rounded bg-surface-container-high border-2 border-neutral-30">
+              <span class="material-symbols-outlined text-title-lg text-on-surface">desk</span>
+              <span class="font-label text-label-md text-on-surface">Host stand · 9 waiting</span>
+            </div>
+          </div>
+
+          <!-- Row 1 -->
+          <div class="grid grid-cols-4 gap-md items-center">
+            <div class="px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 1</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">6 seats · Booth</span>
+              <span class="font-label text-label-sm text-on-surface">Occupied</span>
+            </div>
+            <div class="px-sm py-sm rounded bg-primary-tint border border-primary flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 2</span>
+              <span class="font-label text-label-sm text-on-primary-tint tabular-nums">6 seats · Booth</span>
+              <span class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </div>
+            <div class="w-24 h-24 mx-auto rounded-full bg-primary-tint border border-primary flex flex-col items-center justify-center gap-xs p-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 3</span>
+              <span class="font-label text-label-sm text-on-primary-tint tabular-nums">2 seats</span>
+              <span class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </div>
+            <div class="w-24 h-24 mx-auto rounded-full bg-clay-tint border border-clay flex flex-col items-center justify-center gap-xs p-xs text-center">
+              <span class="font-title text-title-md text-on-clay-container tabular-nums">Table 4</span>
+              <span class="font-label text-label-sm text-on-clay-container tabular-nums">2 seats</span>
+              <span class="font-label text-label-sm text-clay">Needs cleaning</span>
+            </div>
+          </div>
+
+          <!-- Aisle -->
+          <div class="border-y border-dashed border-outline-variant py-xs flex items-center justify-between px-md">
+            <span class="font-label text-label-sm text-on-surface-variant">Main aisle</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Kitchen pass →</span>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="grid grid-cols-4 gap-md items-center">
+            <div class="px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 7</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span class="font-label text-label-sm text-on-surface">Occupied</span>
+            </div>
+            <div class="px-sm py-sm rounded bg-primary-tint border border-primary flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 8</span>
+              <span class="font-label text-label-sm text-on-primary-tint tabular-nums">4 seats</span>
+              <span class="font-label text-label-sm text-on-primary-tint">Available</span>
+            </div>
+            <div class="px-sm py-sm rounded bg-clay-tint border border-clay flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-clay-container tabular-nums">Table 9</span>
+              <span class="font-label text-label-sm text-on-clay-container tabular-nums">4 seats</span>
+              <span class="font-label text-label-sm text-clay">Needs cleaning</span>
+            </div>
+            <div class="px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 10</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+              <span class="font-label text-label-sm text-on-surface">Occupied</span>
+            </div>
+          </div>
+
+          <!-- Row 4 (Visible below the dialog): Tables 12, 13, and 14 -->
+          <div class="grid grid-cols-4 gap-md items-end pt-md">
+            <!-- Planned Joined Group: Tables 12 + 13 -->
+            <div class="col-span-3 rounded-md border-2 border-primary bg-primary-tint/50 p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="flex items-baseline gap-sm">
+                  <span class="font-title text-title-md text-primary tabular-nums whitespace-nowrap">Tables 12 + 13</span>
+                  <span id="bg-joined-seats" class="font-label text-label-sm text-on-surface-variant tabular-nums whitespace-nowrap">Planned join · 8 live seats</span>
+                </div>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-primary whitespace-nowrap">
+                  <span class="w-sm h-sm rounded-full bg-primary"></span>
+                  <span class="font-label text-label-sm">Available</span>
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-md items-center">
+                <!-- Table 13 (stays at 4 seats) -->
+                <div class="px-sm py-sm rounded bg-surface-container-lowest border border-primary flex flex-col items-center gap-xs text-center">
+                  <span class="font-title text-title-md text-on-surface tabular-nums">Table 13</span>
+                  <span class="font-label text-label-md text-on-primary-tint tabular-nums">4 seats</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">Default 4</span>
+                </div>
+
+                <!-- Table 12 (4 -> 6 live seats) -->
+                <div class="px-sm py-sm rounded bg-surface-container-lowest border-2 border-primary flex flex-col items-center gap-xs text-center">
+                  <span class="font-title text-title-md text-on-surface tabular-nums">Table 12</span>
+                  <span id="bg-table12-seats" class="font-label text-label-md text-primary tabular-nums">4 live seats</span>
+                  <span class="font-label text-label-sm text-on-surface-variant tabular-nums">Default 4 · Max 6</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table 14 (4 -> 2 live seats) -->
+            <div class="px-sm py-sm rounded bg-primary-tint border-2 border-primary flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 14</span>
+              <span id="bg-table14-seats" class="font-label text-label-md text-on-primary-tint tabular-nums">4 live seats</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">Default 4 · Available</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Veranda -->
+        <div class="bg-surface-container-low rounded border border-outline-variant p-md flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-xs border-b border-outline-variant pb-sm">
+            <span class="font-title text-title-md text-on-surface">Veranda</span>
+            <span class="font-label text-label-md text-on-surface-variant">4 tables</span>
+          </div>
+          <div class="flex flex-col items-center justify-around flex-1 gap-md">
+            <div class="w-full px-sm py-sm rounded bg-primary-tint border border-primary flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 15</span>
+              <span class="font-label text-label-sm text-on-primary-tint tabular-nums">2 seats</span>
+            </div>
+            <div class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 16</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+            </div>
+            <div class="w-full px-sm py-sm rounded bg-surface-container-high border border-neutral-40 flex flex-col items-center gap-xs text-center">
+              <span class="font-title text-title-md text-on-surface tabular-nums">Table 17</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">4 seats</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3. RIGHT DETAIL PANEL -->
+    <aside class="min-h-[1024px] bg-surface-container-lowest border-l border-outline-variant flex flex-col justify-between p-lg gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-md">
+        <div class="flex flex-col gap-sm border-b border-outline-variant pb-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">Tables 12 + 13</span>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint">
+              <span class="w-sm h-sm rounded-full bg-primary"></span>
+              <span class="font-label text-label-sm">Planned join</span>
+            </span>
+          </div>
+          <span id="bg-panel-seats" class="font-body text-body-md text-on-surface tabular-nums">8 live seats · Party of 9 waiting</span>
+        </div>
+
+        <div id="bg-loan-panel" class="flex flex-col gap-sm border-b border-outline-variant pb-md">
+          <span class="font-title text-title-md text-on-surface">Temporary chair moves</span>
+          <p id="bg-loan-text" class="font-body text-body-sm text-on-surface-variant">
+            No active chair loans. Record a temporary chair move before seating the party of 9.
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-outline-variant pt-md">
+        <span class="font-body text-body-sm text-on-surface-variant">Live seating counts sync across Counter and Waiter devices.</span>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Scrim & Compact Move Chairs Overlay (Upper-center so Tables 12, 13, 14 remain visible below) -->
+  <div class="fixed inset-0 z-40 bg-on-surface/35 flex items-start justify-center pt-10 px-lg overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="move-chairs-title" aria-describedby="move-chairs-desc" class="w-full max-w-xl rounded-lg bg-surface-container-lowest border-2 border-outline-variant p-2xl flex flex-col gap-lg">
+      <!-- Dialog Header -->
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h1 id="move-chairs-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Move chairs</h1>
+          <p id="move-chairs-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Record a temporary chair move so staff can seat guests using the live counts.
+          </p>
+        </div>
+        <button type="button" onclick="closeOverlay()" aria-label="Close Move chairs dialog" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Stale Count Refresh Notice (hidden in valid ready-to-save state) -->
+      <div id="refresh-alert" hidden role="status" class="rounded bg-amber-tint border border-amber px-md py-sm flex items-center justify-between gap-md">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container">
+          Chair counts were updated by another staff member. Review the move before saving.
+        </span>
+        <button type="button" onclick="acknowledgeRefresh()" class="min-h-11 px-sm rounded font-label text-label-md text-on-amber-container underline">
+          Dismiss
+        </button>
+      </div>
+
+      <!-- Selection Fields -->
+      <div class="flex flex-col gap-md">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <!-- Move from -->
+          <div class="flex flex-col gap-xs">
+            <label for="move-from-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Move from</label>
+            <select id="move-from-select" onchange="updatePreview()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="table14" selected>Table 14 · 4 live seats · Available</option>
+              <option value="spare">Use spare chairs · 6 available</option>
+              <option value="table8">Table 8 · 4 live seats · Available</option>
+              <option value="table15">Table 15 · 2 live seats · Available</option>
+            </select>
+          </div>
+
+          <!-- Move to -->
+          <div class="flex flex-col gap-xs">
+            <label for="move-to-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Move to</label>
+            <select id="move-to-select" onchange="updatePreview()" class="w-full min-h-11 rounded border border-outline bg-surface-container-lowest px-md py-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="table12" selected>Table 12 · 4 live seats · Can fit up to 6</option>
+              <option value="table13">Table 13 · 4 live seats · Can fit up to 6</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Number of chairs with large plus/minus controls -->
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Number of chairs</span>
+            <p id="qty-error" hidden role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-error"></p>
+          </div>
+
+          <div class="inline-flex items-center gap-sm rounded border border-outline bg-surface-container-lowest p-xs">
+            <button type="button" onclick="changeChairCount(-1)" aria-label="Decrease chairs" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded bg-surface-container-low text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">remove</span>
+            </button>
+            <span id="chair-qty-value" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums w-10 text-center">2</span>
+            <button type="button" onclick="changeChairCount(1)" aria-label="Increase chairs" class="min-w-11 min-h-11 inline-flex items-center justify-center rounded bg-surface-container-low text-on-surface hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strongest Visual Element: Before-and-After Preview -->
+      <section aria-label="Before and after seating preview" class="rounded-md bg-surface-container-low border border-outline-variant p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Live seating preview</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Temporary move · Defaults stay 4</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-sm">
+          <!-- Source Table Preview -->
+          <div class="rounded bg-surface-container-lowest border border-outline-variant px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span id="preview-from-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Table 14</span>
+              <span id="preview-from-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Default 4 · −2 chairs</span>
+            </div>
+            <div class="flex items-baseline gap-xs shrink-0 tabular-nums">
+              <span id="preview-from-before" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-variant">4</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface" aria-hidden="true">→</span>
+              <span id="preview-from-after" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">2</span>
+            </div>
+          </div>
+
+          <!-- Destination Table Preview -->
+          <div class="rounded bg-surface-container-lowest border border-outline-variant px-md py-sm flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span id="preview-to-name" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Table 12</span>
+              <span id="preview-to-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Default 4 · +2 chairs</span>
+            </div>
+            <div class="flex items-baseline gap-xs shrink-0 tabular-nums">
+              <span id="preview-to-before" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-variant">4</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface" aria-hidden="true">→</span>
+              <span id="preview-to-after" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 13 + Planned Joined Seating Summary -->
+        <div class="rounded bg-surface-container-lowest border border-outline-variant px-md py-sm flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Table 13</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">Stays at 4 seats</span>
+          </div>
+          <div class="border-t border-outline-variant pt-xs flex items-center justify-between gap-md">
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tables 12 + 13 (planned join)</span>
+              <span id="preview-join-fit" data-design-text-token="body-sm" class="font-body text-body-sm text-primary tabular-nums">Can fit the party of 9</span>
+            </div>
+            <div class="flex items-baseline gap-xs shrink-0 tabular-nums">
+              <span id="preview-join-before" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-variant">8</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface" aria-hidden="true">→</span>
+              <span id="preview-join-after" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">10</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">live seats</span>
+            </div>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Temporary seating change only. Default table counts remain 4; permanent layout changes are made in Edit floor plan.
+        </p>
+      </section>
+
+      <!-- Saved Confirmation Banner (shown after clicking Record move) -->
+      <div id="saved-banner" hidden role="status" class="rounded bg-primary-tint border border-primary px-md py-sm flex items-center gap-sm">
+        <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint">
+          Move recorded. Live counts updated; record a return after chairs are physically moved back.
+        </span>
+      </div>
+
+      <!-- Dialog Actions -->
+      <footer class="flex items-center justify-end gap-sm pt-xs">
+        <button type="button" onclick="closeOverlay()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-lg py-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="record-move-btn" type="button" onclick="recordMove()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Record move</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const sources = {
+      table14: { name: 'Table 14', live: 4, defaultSeats: 4, isSpare: false },
+      spare: { name: 'Spare chairs', live: 6, defaultSeats: 6, isSpare: true },
+      table8: { name: 'Table 8', live: 4, defaultSeats: 4, isSpare: false },
+      table15: { name: 'Table 15', live: 2, defaultSeats: 2, isSpare: false },
+    };
+
+    const destinations = {
+      table12: { name: 'Table 12', live: 4, defaultSeats: 4, maxSeats: 6 },
+      table13: { name: 'Table 13', live: 4, defaultSeats: 4, maxSeats: 6 },
+    };
+
+    let chairQty = 2;
+
+    function changeChairCount(delta) {
+      chairQty = Math.max(1, chairQty + delta);
+      document.getElementById('chair-qty-value').textContent = String(chairQty);
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const fromKey = document.getElementById('move-from-select').value;
+      const toKey = document.getElementById('move-to-select').value;
+      const src = sources[fromKey];
+      const dst = destinations[toKey];
+
+      const fromAfter = src.live - chairQty;
+      const toAfter = dst.live + chairQty;
+      const joinAfter = 8 + chairQty;
+
+      document.getElementById('preview-from-name').textContent = src.name;
+      document.getElementById('preview-from-meta').textContent = src.isSpare
+        ? `Spare pool · −${chairQty} chairs`
+        : `Default ${src.defaultSeats} · −${chairQty} chairs`;
+      document.getElementById('preview-from-before').textContent = String(src.live);
+      document.getElementById('preview-from-after').textContent = String(Math.max(0, fromAfter));
+
+      document.getElementById('preview-to-name').textContent = dst.name;
+      document.getElementById('preview-to-meta').textContent = `Default ${dst.defaultSeats} · +${chairQty} chairs`;
+      document.getElementById('preview-to-before').textContent = String(dst.live);
+      document.getElementById('preview-to-after').textContent = String(toAfter);
+
+      document.getElementById('preview-join-after').textContent = String(joinAfter);
+      document.getElementById('preview-join-fit').textContent = joinAfter >= 9
+        ? 'Can fit the party of 9'
+        : 'Needs at least 9 live seats';
+
+      const errEl = document.getElementById('qty-error');
+      const saveBtn = document.getElementById('record-move-btn');
+      if (fromAfter < 0) {
+        errEl.textContent = `${src.name} only has ${src.live} live chairs available.`;
+        errEl.hidden = false;
+        saveBtn.disabled = true;
+      } else if (toAfter > dst.maxSeats) {
+        errEl.textContent = `${dst.name} can fit up to ${dst.maxSeats} chairs.`;
+        errEl.hidden = false;
+        saveBtn.disabled = true;
+      } else {
+        errEl.hidden = true;
+        saveBtn.disabled = false;
+      }
+    }
+
+    function recordMove() {
+      const fromKey = document.getElementById('move-from-select').value;
+      const toKey = document.getElementById('move-to-select').value;
+      const src = sources[fromKey];
+      const dst = destinations[toKey];
+
+      if (src.live - chairQty < 0 || dst.live + chairQty > dst.maxSeats) return;
+
+      if (toKey === 'table12') {
+        document.getElementById('bg-table12-seats').textContent = `${dst.live + chairQty} seats (+${chairQty})`;
+      }
+      if (fromKey === 'table14') {
+        document.getElementById('bg-table14-seats').textContent = `${src.live - chairQty} seats (−${chairQty})`;
+      }
+      document.getElementById('bg-joined-seats').textContent = `Planned join · ${8 + chairQty} live seats`;
+      document.getElementById('bg-panel-seats').textContent = `${8 + chairQty} live seats · Party of 9 waiting`;
+      document.getElementById('bg-loan-text').textContent = `${chairQty} chairs borrowed from ${src.name} to ${dst.name}. Record return after chairs move back.`;
+      document.getElementById('saved-banner').hidden = false;
+    }
+
+    function acknowledgeRefresh() {
+      document.getElementById('refresh-alert').hidden = true;
+    }
+
+    function closeOverlay() {
+      document.getElementById('saved-banner').hidden = true;
+    }
+  </script>
+
+
+</body></html>

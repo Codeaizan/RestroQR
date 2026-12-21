@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Settings — Tamarind House — restroQR</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5238',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2D6A4F',
+        'on-primary-container': '#FFFFFF',
+        'primary-tint': '#EAF3EB',
+        'on-primary-tint': '#0E5138',
+        'secondary': '#8A4E3B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFB199',
+        'on-secondary-container': '#522212',
+        'tertiary': '#783300',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#9D4500',
+        'on-tertiary-container': '#FFFFFF',
+        'amber': '#9B4500',
+        'on-amber': '#FFFFFF',
+        'amber-container': '#FFDBCA',
+        'on-amber-container': '#331200',
+        'amber-tint': '#FFEDE5',
+        'clay': '#9B4427',
+        'on-clay': '#FFFFFF',
+        'clay-container': '#FFDBD0',
+        'on-clay-container': '#3A0B00',
+        'clay-tint': '#FFEDE8',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FEF9F0',
+        'on-background': '#1D1C16',
+        'surface': '#FEF9F0',
+        'surface-dim': '#DED9D1',
+        'surface-bright': '#FEF9F0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8F3EA',
+        'surface-container': '#F2EDE5',
+        'surface-container-high': '#EDE8DF',
+        'surface-container-highest': '#E7E2D9',
+        'on-surface': '#1D1C16',
+        'surface-variant': '#DBE5DD',
+        'on-surface-variant': '#404943',
+        'outline': '#707973',
+        'outline-variant': '#CAC6BE',
+        'neutral-30': '#494740',
+        'neutral-40': '#615E58',
+        'neutral-70': '#AFABA3',
+        'neutral-80': '#CAC6BE',
+        'neutral-90': '#E7E2D9',
+        'neutral-95': '#F5F0E7',
+        'kds-bg': '#111A16',
+        'kds-surface': '#192620',
+        'kds-surface-raised': '#22332B',
+        'kds-on-surface': '#F5F3EC',
+        'kds-on-surface-variant': '#C4CCC5',
+        'kds-border': '#33483E',
+        'kds-amber-surface': '#3A220D',
+        'kds-amber-text': '#FFBD80',
+        'kds-amber-border': '#D97724',
+        'kds-green-badge': '#1B3B2B',
+        'kds-green-text': '#A8E6C1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-brand': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-update': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-update': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <!-- 3-Column Counter Workspace: Slim Left Rail (212px) | Staff & Settings List (1fr) | Account Detail Panel (420px) -->
+  <div class="grid grid-cols-[212px_1fr_420px] min-h-[1024px] bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. SLIM LEFT RAIL (Settings active) -->
+    <aside class="min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-2xl">
+        <!-- Wordmark -->
+        <div class="flex flex-col gap-xs px-sm pt-xs">
+          <span data-design-text-token="display-brand" class="font-display text-display-brand text-on-surface">Tamarind House</span>
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">restroQR</span>
+            <span class="w-xs h-xs rounded-full bg-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Counter</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Counter navigation" class="flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-sm py-xs rounded-full bg-amber-container text-on-amber-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+            </span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Menu</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Shift report</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-md px-md py-sm rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Signed-in Operator & Shift Context -->
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm px-xs">
+        <div class="flex items-center justify-between gap-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dinner service</span>
+          <span data-component-id="badge-status-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Manager</span>
+          </span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Asha Sharma</span>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN SETTINGS & STAFF LIST WORKSPACE -->
+    <main class="flex flex-col min-w-0 bg-surface p-xl gap-md">
+
+      <!-- Page Header with Deployment & Signed-in Manager -->
+      <header class="flex flex-col gap-md border-b border-outline-variant pb-md">
+        <div class="flex items-center justify-between gap-md flex-wrap">
+          <div class="flex items-baseline gap-md">
+            <h1 data-design-text-token="headline-lg" class="font-display text-headline-lg text-on-surface">Restaurant Settings</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tamarind House · Indiranagar deployment</span>
+          </div>
+
+          <div class="inline-flex items-center gap-sm px-md py-xs rounded bg-surface-container-low border border-outline-variant">
+            <span class="w-sm h-sm rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Signed in: Asha Sharma · Manager</span>
+          </div>
+        </div>
+
+        <!-- Settings Navigation Row -->
+        <nav aria-label="Settings sections" class="flex items-center justify-between gap-md flex-wrap">
+          <div class="flex items-center gap-xs">
+            <a href="#" class="px-md py-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Restaurant profile</span>
+            </a>
+            <a href="#" aria-current="page" class="px-md py-xs rounded bg-primary-tint text-on-primary-tint border border-outline-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Staff</span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Floor plan</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-xs px-md py-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Payments</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Discreet Merchant UPI Setup Link -->
+        <div class="flex items-center justify-between gap-md rounded bg-surface-container-low border border-outline-variant px-md py-xs">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-body-md text-on-primary-tint" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Merchant UPI setup</span>
+            <span class="text-outline-variant" aria-hidden="true">·</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-tint">Counter verification configured</span>
+          </div>
+          <a href="#" class="inline-flex items-center gap-xs text-primary hover:underline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Open Payments setup</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Staff Search, Role Filters & Add Staff Action -->
+      <div class="flex items-center justify-between gap-md flex-wrap">
+        <div class="flex items-center gap-sm flex-wrap">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex items-center gap-sm rounded border border-outline-variant bg-surface-container-lowest px-md py-xs w-56 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+            <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="staff-search-input" type="search" placeholder="Search name or email" aria-label="Search staff by name or email" class="w-full border-0 bg-transparent p-0 font-body text-body-sm text-on-surface placeholder:text-neutral-40 focus:ring-0">
+          </label>
+
+          <div class="flex items-center gap-xs flex-wrap" role="tablist" aria-label="Filter staff by role">
+            <button type="button" data-role="all" class="role-filter px-md py-xs rounded bg-primary text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All (5)</span>
+            </button>
+            <button type="button" data-role="counter" class="role-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Counter</span>
+            </button>
+            <button type="button" data-role="waiter" class="role-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Waiter</span>
+            </button>
+            <button type="button" data-role="kitchen" class="role-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Kitchen</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-component-id="btn-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs px-md py-xs rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change whitespace-nowrap">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add staff member</span>
+        </button>
+      </div>
+
+      <!-- Wide Staff List -->
+      <section aria-label="Staff accounts" class="rounded-md border border-outline-variant bg-surface-container-lowest">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-outline-variant bg-surface-container-low">
+              <th scope="col" class="py-sm px-md font-label text-label-sm text-on-surface-variant">Staff member</th>
+              <th scope="col" class="py-sm px-md font-label text-label-sm text-on-surface-variant">Assigned role</th>
+              <th scope="col" class="py-sm px-md font-label text-label-sm text-on-surface-variant">Access level</th>
+              <th scope="col" class="py-sm px-md font-label text-label-sm text-on-surface-variant">Status</th>
+              <th scope="col" class="py-sm px-md font-label text-label-sm text-on-surface-variant text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+
+            <!-- ROW 1: Asha Sharma (Counter · Manager permission · Active) -->
+            <tr data-staff="asha sharma asha.sharma@example.com" data-role-cat="counter" class="staff-row hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="py-md px-md align-middle">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Asha Sharma</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">asha.sharma@example.com</span>
+                </div>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Counter</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant">
+                  <span class="w-xs h-xs rounded-full bg-primary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Manager permission</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-tint">Active</span>
+              </td>
+              <td class="py-md px-md align-middle text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Current session</span>
+              </td>
+            </tr>
+
+            <!-- ROW 2 (SELECTED): Dev Singh (Counter · Standard access · Active) -->
+            <tr data-staff="dev singh dev.singh@example.com" data-role-cat="counter" aria-selected="true" class="staff-row bg-primary-tint/60 cursor-pointer">
+              <td class="py-md px-md align-middle">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dev Singh</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">dev.singh@example.com</span>
+                </div>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-lowest text-on-surface border border-primary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Counter</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Standard access</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-tint">Active</span>
+              </td>
+              <td class="py-md px-md align-middle text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Selected</span>
+              </td>
+            </tr>
+
+            <!-- ROW 3: Maya Singh (Waiter · Active) -->
+            <tr data-staff="maya singh maya.singh@example.com" data-role-cat="waiter" class="staff-row hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="py-md px-md align-middle">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Maya Singh</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">maya.singh@example.com</span>
+                </div>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Waiter</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Floor &amp; orders</span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-tint">Active</span>
+              </td>
+              <td class="py-md px-md align-middle text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">—</span>
+              </td>
+            </tr>
+
+            <!-- ROW 4: Arjun Rao (Kitchen · Active) -->
+            <tr data-staff="arjun rao arjun.rao@example.com" data-role-cat="kitchen" class="staff-row hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="py-md px-md align-middle">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Arjun Rao</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">arjun.rao@example.com</span>
+                </div>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Kitchen</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Prep &amp; pickup</span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-tint">Active</span>
+              </td>
+              <td class="py-md px-md align-middle text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">—</span>
+              </td>
+            </tr>
+
+            <!-- ROW 5: Kavya Nair (Invited · Resend invite) -->
+            <tr data-staff="kavya nair kavya.nair@example.com" data-role-cat="waiter" class="staff-row hover:bg-surface-container-low transition-colors duration-state-change">
+              <td class="py-md px-md align-middle">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kavya Nair</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">kavya.nair@example.com</span>
+                </div>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Waiter</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pending acceptance</span>
+              </td>
+              <td class="py-md px-md align-middle">
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-amber-tint text-on-amber-container border border-amber">
+                  <span class="w-xs h-xs rounded-full bg-amber" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Invited</span>
+                </span>
+              </td>
+              <td class="py-md px-md align-middle text-right">
+                <button type="button" class="px-sm py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Resend invite</span>
+                </button>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+
+    <!-- 3. PERSISTENT ACCOUNT DETAIL PANEL (420px, Selected: Dev Singh) -->
+    <aside aria-label="Selected staff account" class="min-h-[1024px] bg-surface-container-low border-l border-outline-variant flex flex-col justify-between p-xl gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-md">
+
+        <!-- Account Header -->
+        <div class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-xs">
+              <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-high text-on-surface border border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Counter</span>
+              </span>
+              <span class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Standard access</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-primary-tint text-on-primary-tint border border-outline-variant">
+              <span class="w-xs h-xs rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span>
+            </span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dev Singh</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">dev.singh@example.com</span>
+        </div>
+
+        <!-- Editable Account Fields -->
+        <div class="flex flex-col gap-sm border-b border-outline-variant pb-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Display name</span>
+            <input type="text" value="Dev Singh" class="account-field w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+
+          <div class="grid grid-cols-2 gap-sm">
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Work email</span>
+              <input type="email" value="dev.singh@example.com" class="account-field w-full rounded border border-outline-variant bg-surface-container-lowest px-sm py-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Assigned role</span>
+              <select class="account-field w-full rounded border border-outline-variant bg-surface-container-lowest px-sm py-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option selected>Counter</option>
+                <option>Waiter</option>
+                <option>Kitchen</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Manager Permission Switch -->
+        <div class="rounded-md border border-outline-variant bg-surface-container-lowest p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <span id="mgr-perm-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manager permission</span>
+            <div class="flex items-center gap-sm">
+              <span id="mgr-switch-state" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Off</span>
+              <button id="mgr-perm-switch" type="button" role="switch" aria-checked="false" aria-labelledby="mgr-perm-label" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-outline bg-surface-container-high transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span id="mgr-switch-knob" class="pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-neutral-30 transition-transform duration-state-change"></span>
+              </button>
+            </div>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Granted to a Counter account within the existing role structure.</span>
+        </div>
+
+        <!-- Concise Permissions Summary -->
+        <div class="flex flex-col gap-xs border-b border-outline-variant pb-md">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Permissions summary</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">
+            Dev can seat guests, open visits, move chairs, and verify or record payments.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+            Manager permission adds menu publishing, saved floor-plan changes, void and discount approval, refund approval, and release of a departed party’s table while UPI remains pending.
+          </p>
+        </div>
+
+        <!-- Recent Access History -->
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Recent access history</span>
+          <div class="flex flex-col gap-xs rounded bg-surface-container-lowest border border-outline-variant p-sm">
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Counter role assigned by Asha Sharma</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 14</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Account verified by Asha Sharma</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums whitespace-nowrap">Nov 12</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Actions Footer -->
+      <div class="border-t border-outline-variant pt-md flex flex-col gap-sm">
+        <button id="save-changes-btn" data-component-id="btn-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save changes</span>
+        </button>
+
+        <div class="flex flex-col gap-xs">
+          <button data-component-id="btn-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-lg py-xs rounded bg-surface-container-lowest border border-outline-variant text-clay hover:bg-clay-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Deactivate account</span>
+          </button>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">Deactivation preserves Dev’s name and actions in prior orders, payments, and audit history.</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('staff-search-input');
+      var roleButtons = document.querySelectorAll('.role-filter');
+      var rows = document.querySelectorAll('.staff-row');
+      var activeRole = 'all';
+
+      function filterRows() {
+        var q = (searchInput && searchInput.value || '').trim().toLowerCase();
+        rows.forEach(function (row) {
+          var text = row.getAttribute('data-staff') || '';
+          var role = row.getAttribute('data-role-cat') || '';
+          var matchesRole = activeRole === 'all' || role === activeRole;
+          var matchesQuery = !q || text.indexOf(q) !== -1;
+          row.hidden = !(matchesRole && matchesQuery);
+        });
+      }
+
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRole = btn.getAttribute('data-role');
+          roleButtons.forEach(function (b) {
+            if (b === btn) {
+              b.className = 'role-filter px-md py-xs rounded bg-primary text-on-primary transition-colors duration-state-change';
+            } else {
+              b.className = 'role-filter px-md py-xs rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change';
+            }
+          });
+          filterRows();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterRows);
+      }
+
+      var switchBtn = document.getElementById('mgr-perm-switch');
+      var switchState = document.getElementById('mgr-switch-state');
+      var switchKnob = document.getElementById('mgr-switch-knob');
+      if (switchBtn && switchState && switchKnob) {
+        switchBtn.addEventListener('click', function () {
+          var isOn = switchBtn.getAttribute('aria-checked') === 'true';
+          var next = !isOn;
+          switchBtn.setAttribute('aria-checked', String(next));
+          switchState.textContent = next ? 'On' : 'Off';
+          if (next) {
+            switchBtn.classList.remove('bg-surface-container-high', 'border-outline');
+            switchBtn.classList.add('bg-primary', 'border-primary');
+            switchKnob.classList.remove('translate-x-0', 'bg-neutral-30');
+            switchKnob.classList.add('translate-x-5', 'bg-on-primary');
+          } else {
+            switchBtn.classList.remove('bg-primary', 'border-primary');
+            switchBtn.classList.add('bg-surface-container-high', 'border-outline');
+            switchKnob.classList.remove('translate-x-5', 'bg-on-primary');
+            switchKnob.classList.add('translate-x-0', 'bg-neutral-30');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
