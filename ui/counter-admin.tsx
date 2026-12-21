@@ -102,16 +102,29 @@ function Stock({ state, actions }: Props) {
 
 function LayoutEditor({ state, actor, actions }: Props) {
   const [item, setItem] = useState<Table>(state.tables[0] ?? blankTable());
+  const [adding, setAdding] = useState(state.tables.length === 0);
   const [draft, setDraft] = useState(false);
   if (!actor.manager) return <><Heading title="Edit Floor Plan" /><Empty>Manager permission is required.</Empty></>;
-  const selected = state.tables.find((table) => table.id === item.id);
+  const selected = adding ? undefined : state.tables.find((table) => table.id === item.id);
   const conflict = Boolean(selected && state.moves.some((move) => !move.returned && [move.from, move.to].includes(item.id)) && (item.seats !== selected.seats || item.retired));
   function change<K extends keyof Table>(field: K, value: Table[K]) { setItem((previous) => ({ ...previous, [field]: value })); setDraft(true); }
-  return <><Heading title="Edit Floor Plan" subtitle="Edit the saved layout. Temporary chair moves stay on the live floor plan." actions={<><Link className="button" href="/counter">Live floor plan</Link><button className="primary" onClick={() => { setItem(blankTable()); setDraft(true); }}><CirclePlus size={17} /> Add table</button></>} />
-    <div className="split"><section className="panel stack"><h2>Saved layout</h2><div className="map-zone editor-zone">{state.tables.filter((table) => !table.retired && table.section === item.section).map((table) => <button className={"map-table " + table.shape + (table.id === item.id ? " focused" : "")} style={{ left: (table.id === item.id ? item.x : table.x) + "%", top: (table.id === item.id ? item.y : table.y) + "%" }} key={table.id} onClick={() => { setItem(table); setDraft(false); }}><strong>{table.id}</strong><small>{table.seats} seats</small></button>)}</div><div className="chips">{state.tables.filter((table) => !table.retired).map((table) => <button key={table.id} onClick={() => { setItem(table); setDraft(false); }} className={table.id === item.id ? "selected" : ""}>{table.label}</button>)}</div></section>
+  function select(table: Table) {
+    setItem(table);
+    setAdding(false);
+    setDraft(false);
+  }
+  return <><Heading title="Edit Floor Plan" subtitle="Edit the saved layout. Temporary chair moves stay on the live floor plan." actions={<><Link className="button" href="/counter">Live floor plan</Link><button className="primary" onClick={() => { setItem(blankTable()); setAdding(true); setDraft(true); }}><CirclePlus size={17} /> Add table</button></>} />
+    <div className="split"><section className="panel stack"><h2>Saved layout</h2><div className="map-zone editor-zone">{state.tables.filter((table) => !table.retired && table.section === item.section).map((table) => <button className={"map-table " + table.shape + (table.id === selected?.id ? " focused" : "")} style={{ left: (table.id === selected?.id ? item.x : table.x) + "%", top: (table.id === selected?.id ? item.y : table.y) + "%" }} key={table.id} onClick={() => select(table)}><strong>{table.id}</strong><small>{table.seats} seats</small></button>)}</div><div className="chips">{state.tables.filter((table) => !table.retired).map((table) => <button key={table.id} onClick={() => select(table)} className={table.id === selected?.id ? "selected" : ""}>{table.label}</button>)}</div></section>
     <section className="panel stack"><h2>{item.label || "New table"}</h2>
-      <form className="stack" onSubmit={async (event) => { event.preventDefault(); if (await actions.send({ action: "layout", table: item })) { setDraft(false); actions.setMessage("Layout published."); } }}>
-        <div className="form-grid"><FormField title="Table ID"><input value={item.id} disabled={Boolean(selected)} onChange={(event) => change("id", event.target.value.toLowerCase())} required pattern="[a-z0-9-]+" /></FormField><FormField title="Display label"><input value={item.label} onChange={(event) => change("label", event.target.value)} required /></FormField></div>
+      <form className="stack" onSubmit={async (event) => {
+        event.preventDefault();
+        const saved = await actions.send({ action: "layout", table: item, create: adding });
+        if (saved) {
+          select(saved);
+          actions.setMessage("Layout published.");
+        }
+      }}>
+        <div className="form-grid"><FormField title="Table ID" hint={adding ? "Up to 20 letters, numbers, or hyphens. Spaces become hyphens." : undefined}><input value={item.id} disabled={!adding} onChange={(event) => change("id", event.target.value)} required pattern="(?:[A-Za-z0-9 ]|-)+" placeholder="Table 1" spellCheck={false} /></FormField><FormField title="Display label"><input value={item.label} onChange={(event) => change("label", event.target.value)} required /></FormField></div>
         <div className="form-grid"><FormField title="Section"><input value={item.section} onChange={(event) => change("section", event.target.value)} required /></FormField><FormField title="Shape"><select value={item.shape} onChange={(event) => change("shape", event.target.value as Table["shape"])}><option>round</option><option>square</option><option>booth</option></select></FormField></div>
         <div className="form-grid"><FormField title="Default seats"><input type="number" min={1} max={40} value={item.seats} onChange={(event) => change("seats", Number(event.target.value))} required /></FormField><FormField title="Maximum seats"><input type="number" min={item.seats} max={50} value={item.maximum} onChange={(event) => change("maximum", Number(event.target.value))} required /></FormField></div>
         <div className="form-grid"><FormField title="Horizontal position"><input type="range" min={5} max={95} value={item.x} onChange={(event) => change("x", Number(event.target.value))} /></FormField><FormField title="Vertical position"><input type="range" min={5} max={95} value={item.y} onChange={(event) => change("y", Number(event.target.value))} /></FormField></div>

@@ -1,5 +1,6 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { normalizeStaffUsername } from "./staff-identity.ts";
+import { normalizeTableId } from "./table-identity.ts";
 import { activeVisit, available, ordersAt, paidAt, paymentsAt, totalAt, visitLabel } from "./view-model.ts";
 
 export { activeVisit, available, ordersAt, paidAt, paymentsAt, rawTotal, totalAt, visitLabel } from "./view-model.ts";
@@ -132,7 +133,7 @@ type Command =
   | { action: "stock"; itemId: string; delta: number; reason: string; lineId?: string }
   | { action: "draft"; item: MenuItem }
   | { action: "publish"; itemId: string }
-  | { action: "layout"; table: Table }
+  | { action: "layout"; table: Table; create?: boolean }
   | { action: "profile"; profile: Partial<Profile> }
   | { action: "staff"; staff: Staff };
 
@@ -440,10 +441,14 @@ export function apply(service: Service, actor: Actor, command: Command): unknown
     }
     case "layout": {
       permitted(manager);
-      const item = command.table;
-      valid(item && /^[a-z0-9-]{1,20}$/.test(item.id) && clean(item.label) && clean(item.section) && integer(item.seats, 1, 40) && integer(item.maximum, item.seats, 50) && integer(item.x, 5, 95) && integer(item.y, 5, 95), "Check the table label, seat counts, and position.");
+      const submitted = command.table;
+      const id = normalizeTableId(submitted?.id);
+      valid(id, "Use up to 20 letters, numbers, or hyphens for the table ID. Spaces become hyphens.");
+      const item = { ...submitted, id };
+      valid(clean(item.label) && clean(item.section) && integer(item.seats, 1, 40) && integer(item.maximum, item.seats, 50) && integer(item.x, 5, 95) && integer(item.y, 5, 95), "Check the table label, section, seat counts, and position.");
       valid(["round", "square", "booth"].includes(item.shape), "Choose a supported table shape.");
-      const current = service.tables.find((table) => table.id === item.id);
+      const current = service.tables.find((table) => table.id === id);
+      valid(!command.create || !current, "That table ID is already in use. Choose a different ID.");
       if (current) {
         const seatsChanged = current.seats !== item.seats || current.maximum !== item.maximum;
         if (seatsChanged || item.retired) {

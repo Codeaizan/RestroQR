@@ -14,14 +14,27 @@ test("a waiter seats a party and a guest order reaches checkout", async ({ brows
     await counter.getByRole("button", { name: "Counter manager" }).click();
     await expect(counter.getByRole("heading", { name: "Floor plan", exact: true })).toBeVisible();
 
-    const id = "qa-" + Date.now().toString(36);
+    const suffix = Date.now().toString(36);
+    const id = "qa-" + suffix;
     const label = "Table " + id;
-    const created = await counter.request.post("/api/service", { data: {
-      action: "layout", table: { id, label, section: "Test Veranda", seats: 4, liveSeats: 4, maximum: 6, x: 50, y: 50, shape: "square", status: "Available" },
-    } });
-    expect(created.ok()).toBeTruthy();
+    await counter.getByRole("link", { name: "Edit floor plan" }).click();
+    await counter.getByRole("button", { name: "Add table" }).click();
+    await counter.getByLabel(/^Table ID/).fill("QA " + suffix);
+    await counter.getByLabel("Display label").fill(label);
+    await counter.getByLabel("Section").fill("Test Veranda");
+    await counter.getByLabel("Maximum seats").fill("6");
+    await counter.getByRole("button", { name: "Publish layout" }).click();
+    await expect(counter.getByRole("link", { name: "Reprint table QR" })).toHaveAttribute("href", "/api/qr?table=" + id);
     const sticker = await counter.request.get("/api/qr?table=" + id);
     expect(sticker.headers()["content-type"]).toBe("image/png");
+
+    await counter.getByRole("button", { name: "Add table" }).click();
+    await counter.getByLabel(/^Table ID/).fill(id);
+    await expect(counter.getByLabel(/^Table ID/)).toBeEnabled();
+    await counter.getByLabel("Display label").fill("Duplicate table");
+    await counter.getByRole("button", { name: "Publish layout" }).click();
+    await expect(counter.getByText("That table ID is already in use. Choose a different ID.")).toBeVisible();
+    await expect(counter.getByRole("button", { name: label, exact: true })).toBeVisible();
     await waiter.goto("/staff/sign-in");
     await waiter.getByRole("button", { name: "Waiter", exact: true }).click();
     await expect(waiter.getByRole("heading", { name: "Tables", exact: true })).toBeVisible();
