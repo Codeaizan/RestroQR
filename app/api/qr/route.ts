@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const table = state.tables.find((item) => !item.retired && item.id === id);
   if (!table) return Response.json({ error: "Table not found." }, { status: 404 });
   const host = request.headers.get("host");
-  const origin = process.env.BETTER_AUTH_URL || (host ? "http://" + host : request.nextUrl.origin);
+  const origin = process.env.APP_URL || (host ? request.nextUrl.protocol + "//" + host : request.nextUrl.origin);
   const url = new URL("/t/" + encodeURIComponent(table.id) + "/menu", origin);
   const qr = await QRCode.toBuffer(url.href, { width: 640, margin: 4, errorCorrectionLevel: "M" });
   return new Response(new Uint8Array(qr), {

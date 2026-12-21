@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { commitAgainstRevision, RevisionConflictError, type Version } from "../lib/revisions.ts";
 import { apply, initialService, paidAt, totalAt, type Actor, type Line, type Order, type Payment, type Visit } from "../lib/service.ts";
-import { normalizeStaffUsername, staffAccountEmail } from "../lib/staff-identity.ts";
+import { normalizeStaffUsername } from "../lib/staff-identity.ts";
+import { completeStaffProvisioning } from "../lib/staff-provisioning.ts";
 
 const counter: Actor = { id: "dev", name: "Dev", role: "counter" };
 const manager: Actor = { id: "asha", name: "Asha", role: "counter", manager: true };
@@ -10,15 +12,52 @@ const kitchen: Actor = { id: "arjun", name: "Arjun", role: "kitchen" };
 const guest = (visitId: string): Actor => ({ id: "g1", name: "Guest", role: "guest", visitId });
 const cola = { itemId: "cola", quantity: 1, expectedPrice: 8000 };
 
+test("concurrent changes to a new store retry without losing an update", async () => {
+  let saved: Version<string[]> = { revision: null, state: [] };
+  let writes = 0;
+  const store = {
+    read: async () => saved,
+    write: async (revision: string | null, state: string[]) => {
+      writes++;
+      if (saved.revision !== revision) return false;
+      saved = { revision: String(writes), state };
+      return true;
+    },
+  };
+  await Promise.all([
+    commitAgainstRevision(store, (state) => state.push("first")),
+    commitAgainstRevision(store, (state) => state.push("second")),
+  ]);
+  assert.deepEqual(saved.state, ["first", "second"]);
+  assert.equal(writes, 3);
+  await assert.rejects(
+    commitAgainstRevision({ ...store, write: async () => false }, (state) => state.pop(), 2),
+    RevisionConflictError,
+  );
+  assert.deepEqual(saved.state, ["first", "second"]);
+});
+
+test("staff access remains inactive until a unique Auth identity is linked", () => {
+  const state = initialService();
+  const staff = { id: "maya", username: "maya", name: "Maya", role: "waiter" as const, manager: false, active: false, provisioning: true };
+  apply(state, manager, { action: "staff", staff });
+  apply(state, manager, { action: "staff", staff: { ...staff, id: "second", username: "second" } });
+  assert.equal(state.staff[0].active, false);
+  assert.equal(completeStaffProvisioning(state, "maya", "auth-1", true).active, true);
+  assert.equal(completeStaffProvisioning(state, "maya", "auth-1", false).active, true);
+  assert.throws(() => completeStaffProvisioning(state, "second", "auth-1", true), /already linked/);
+  assert.throws(() => completeStaffProvisioning(state, "maya", "auth-2", true), /changed/);
+});
+
 test("only a Counter manager can create staff and usernames remain unique and fixed", () => {
   const state = initialService();
   const username = normalizeStaffUsername(" Maya.Singh ")!;
   assert.equal(username, "maya.singh");
-  const staff = { id: "maya", email: staffAccountEmail(username), username, name: "Maya", role: "waiter" as const, manager: true, active: true };
+  const staff = { id: "maya", username, name: "Maya", role: "waiter" as const, manager: true, active: true };
   assert.throws(() => apply(state, counter, { action: "staff", staff }), /permission/);
   apply(state, manager, { action: "staff", staff });
   assert.equal(state.staff[0].manager, false);
-  assert.throws(() => apply(state, manager, { action: "staff", staff: { ...staff, id: "another", email: "another@example.com", username: "MAYA.SINGH" } }), /already in use/);
+  assert.throws(() => apply(state, manager, { action: "staff", staff: { ...staff, id: "another", username: "MAYA.SINGH" } }), /already in use/);
   assert.throws(() => apply(state, manager, { action: "staff", staff: { ...staff, username: "different" } }), /fixed/);
 });
 

@@ -19,7 +19,7 @@ export type Visit = { id: string; tables: string[]; party: number; waiter: strin
 export type Request = { id: string; visitId: string; kind: "Help" | "Bill" | "Payment check"; status: "New" | "Acknowledged" | "Resolved"; created: number; owner?: string };
 export type Move = { id: string; from: string; to: string; count: number; returned: boolean; created: number };
 export type Profile = { name: string; location: string; description: string; upiId: string; merchantName: string; address: string; contact: string; footer: string };
-export type Staff = { id: string; email: string; username?: string; name: string; role: Exclude<Role, "guest">; manager: boolean; active: boolean };
+export type Staff = { id: string; username: string; name: string; role: Exclude<Role, "guest">; manager: boolean; active: boolean; authUserId?: string; provisioning?: boolean };
 export type Audit = { id: string; action: string; actor: string; detail: string; created: number; visitId?: string; amount?: number };
 export type Service = { profile: Profile; tables: Table[]; menu: MenuItem[]; drafts: Record<string, MenuItem>; orders: Order[]; visits: Visit[]; requests: Request[]; payments: Payment[]; moves: Move[]; audit: Audit[]; staff: Staff[]; spare: number };
 export class ServiceError extends Error {
@@ -465,14 +465,19 @@ export function apply(service: Service, actor: Actor, command: Command): unknown
     case "staff": {
       permitted(manager);
       const item = command.staff;
-      valid(item && ["counter", "waiter", "kitchen"].includes(item.role) && clean(item.name) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email), "Enter a staff name, valid account identifier, and role.");
+      valid(item && ["counter", "waiter", "kitchen"].includes(item.role) && clean(item.name), "Enter a staff name and role.");
       const username = normalizeStaffUsername(item.username);
-      valid(item.username === undefined || username, "Use 3–30 letters, numbers, periods, or underscores for the username.");
+      valid(username, "Use 3–30 letters, numbers, periods, or underscores for the username.");
       const current = service.staff.find((entry) => entry.id === item.id);
-      valid(!service.staff.some((entry) => entry.id !== item.id && (entry.email === item.email.toLowerCase() || (username && entry.username === username))), "That username is already in use.");
-      valid(!current || (current.email === item.email.toLowerCase() && current.username === username), "Staff sign-in names are fixed after the account is created.");
+      valid(!service.staff.some((entry) => entry.id !== item.id && entry.username === username), "That username is already in use.");
+      valid(!current || current.username === username, "Staff sign-in names are fixed after the account is created.");
       valid(item.id !== actor.id || (item.manager && item.active && item.role === "counter"), "You cannot remove your own manager access.");
-      const saved: Staff = { id: item.id, email: item.email.toLowerCase(), username, name: clean(item.name), role: item.role, active: item.active === true, manager: item.role === "counter" && item.manager === true };
+      const saved: Staff = {
+        id: item.id, username, name: clean(item.name), role: item.role, active: item.active === true,
+        manager: item.role === "counter" && item.manager === true,
+        authUserId: current?.authUserId,
+        provisioning: current ? current.provisioning : item.provisioning === true,
+      };
       if (current) Object.assign(current, saved, { id: current.id });
       else service.staff.push(saved);
       record(service, actor, "Staff permissions changed", saved.name);

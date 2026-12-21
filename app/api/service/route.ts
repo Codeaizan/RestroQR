@@ -1,8 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { auth, provisionAccount } from "@/lib/auth";
-import { normalizeStaffUsername, staffAccountEmail } from "@/lib/staff-identity";
+import { hasAppOrigin } from "@/lib/request-origin";
+import { RevisionConflictError } from "@/lib/revisions";
+import { normalizeStaffUsername } from "@/lib/staff-identity";
+import { completeStaffProvisioning, provisionStaffAccount } from "@/lib/staff-provisioning";
 import { demo, mutate, readService, type StoredService } from "@/lib/store";
+import { createStaffSession } from "@/lib/supabase-session";
 import { activeVisit, apply, ordersAt, paidAt, paymentsAt, ServiceError, totalAt, visitLabel, type Actor, type Command, type Staff, type Visit } from "@/lib/service";
 
 export const runtime = "nodejs";
@@ -21,11 +24,75 @@ async function staffActor(request: NextRequest, service: StoredService): Promise
   if (demo) {
     const role = request.cookies.get(staffCookie)?.value;
     if (role && Object.hasOwn(demoRoles, role)) return demoRoles[role as keyof typeof demoRoles];
+    return undefined;
   }
-  const session = auth ? await auth.api.getSession({ headers: request.headers }) : null;
-  const member = service.staff.find((item) => item.email === session?.user.email.toLowerCase() && item.active);
+  const client = await createStaffSession();
+  if (!client) return undefined;
+  const { data } = await client.auth.getUser();
+  if (!data.user) return undefined;
+  const userId = data.user.id;
+  const member = service.staff.find((item) => item.authUserId === userId && item.active);
   return member ? { id: member.id, name: member.name, role: member.role, manager: member.manager } : undefined;
 }
+
+function currentActor(state: StoredService, identity: Actor) {
+  if (demo || identity.role === "guest") return identity;
+  const staff = state.staff.find((entry) => entry.id === identity.id && entry.active);
+  if (!staff) throw new ServiceError("This account no longer has access.", 403);
+  return { id: staff.id, name: staff.name, role: staff.role, manager: staff.manager };
+}
+
+function managerActor(state: StoredService, identity: Actor) {
+  const actor = currentActor(state, identity);
+  if (actor.role !== "counter" || !actor.manager) throw new ServiceError("Manager access is required.", 403);
+  return actor;
+}
+
+type StaffInput = { id?: unknown; name?: unknown; username?: unknown; role?: unknown; manager?: unknown; active?: unknown };
+
+function publicStaff({ authUserId, ...staff }: Staff) {
+  return staff;
+}
+
+async function saveStaff(identity: Actor, input: StaffInput | undefined, password: unknown) {
+  const name = typeof input?.name === "string" ? input.name.trim() : "";
+  const role = input?.role;
+  if (!name || (role !== "counter" && role !== "waiter" && role !== "kitchen")) throw new ServiceError("Enter a display name and staff role.", 400);
+  const requestedUsername = normalizeStaffUsername(input?.username);
+  if (!requestedUsername) throw new ServiceError("Use 3–30 letters, numbers, periods, or underscores for the username.", 400);
+  const enabled = input?.active === true;
+  const reserved = await mutate((state) => {
+    const actor = managerActor(state, identity);
+    const existing = input?.id ? state.staff.find((member) => member.id === input.id) : undefined;
+    if (input?.id && !existing) throw new ServiceError("Staff account not found.", 404);
+    const pending = !existing && state.staff.find((member) => member.username === requestedUsername && member.provisioning);
+    const current = existing || pending || undefined;
+    const provision = !demo && (!current || current.provisioning === true);
+    if (provision && (typeof password !== "string" || password.length < 12 || password.length > 128)) {
+      throw new ServiceError("Set an initial password of 12–128 characters.", 400);
+    }
+    const staff: Staff = {
+      id: current?.id ?? randomUUID(),
+      username: requestedUsername,
+      name,
+      role,
+      manager: input?.manager === true,
+      active: provision ? false : enabled,
+      provisioning: provision,
+    };
+    return apply(state, actor, { action: "staff", staff }) as Staff;
+  });
+  if (!reserved.provisioning) return publicStaff(reserved);
+
+  // The Auth request stays outside the revision retry loop.
+  const id = await provisionStaffAccount(reserved, password as string);
+  const saved = await mutate((state) => {
+    managerActor(state, identity);
+    return completeStaffProvisioning(state, reserved.id, id, enabled);
+  });
+  return publicStaff(saved);
+}
+
 function guestMember(request: NextRequest, service: StoredService) {
   const token = request.cookies.get(guestCookie)?.value;
   return token ? service.members?.find((entry) => entry.token === token) : undefined;
@@ -104,7 +171,7 @@ export async function GET(request: NextRequest) {
       payments: counter ? service.payments : kitchen ? [] : service.payments.map(({ reference, refundReference, ...payment }) => ({ ...payment, reference: "" })),
       moves: kitchen ? [] : service.moves,
       audit: counter ? service.audit : [],
-      staff: actor.manager ? service.staff : [],
+      staff: actor.manager ? service.staff.map(publicStaff) : [],
       spare: kitchen ? 0 : service.spare,
     } });
   } catch (error) { return failure(error); }
@@ -112,17 +179,14 @@ export async function GET(request: NextRequest) {
 
 function failure(error: unknown) {
   if (error instanceof ServiceError) return json({ error: error.message }, error.status);
+  if (error instanceof RevisionConflictError) return json({ error: error.message }, 409);
   if (error instanceof SyntaxError || error instanceof TypeError) return json({ error: "The submitted data is invalid. Review the fields and try again." }, 400);
   console.error(error);
   return json({ error: "The restaurant service is temporarily unavailable. Please try again." }, 503);
 }
 export async function POST(request: NextRequest) {
   try {
-    const origin = request.headers.get("origin");
-    const host = request.headers.get("host");
-    const configured = process.env.BETTER_AUTH_URL;
-    const allowedOrigin = configured ? new URL(configured).origin : host ? "http://" + host : request.nextUrl.origin;
-    if (origin && origin !== allowedOrigin) return json({ error: "Invalid request origin." }, 403);
+    if (!hasAppOrigin(request, demo)) return json({ error: "Invalid request origin." }, 403);
     const payload = await request.json();
     if (!payload || typeof payload !== "object" || typeof payload.action !== "string") return json({ error: "Select an action." }, 400);
     if (payload.action === "demoSignIn" && demo && typeof payload.role === "string" && Object.hasOwn(demoRoles, payload.role)) {
@@ -163,38 +227,9 @@ export async function POST(request: NextRequest) {
     const current = await readService();
     const identity = payload.scope === "guest" ? guestActor(request, current) : await staffActor(request, current);
     if (!identity) return json({ error: "Sign in or join your table to continue." }, 401);
-    const data = await mutate(async (state) => {
-      let actor = identity;
-      if (identity.role !== "guest" && !demo) {
-        const staff = state.staff.find((entry) => entry.id === identity.id && entry.active);
-        if (!staff) throw new ServiceError("This account no longer has access.", 403);
-        actor = { ...identity, role: staff.role, manager: staff.manager };
-      }
-      if (payload.action !== "staff") return apply(state, actor, payload as Command);
-      if (actor.role !== "counter" || !actor.manager) throw new ServiceError("Manager access is required.", 403);
-      const input = payload.staff;
-      const name = typeof input?.name === "string" ? input.name.trim() : "";
-      if (!name || !["counter", "waiter", "kitchen"].includes(input?.role)) throw new ServiceError("Enter a display name and staff role.", 400);
-      const existing = input?.id ? state.staff.find((member) => member.id === input.id) : undefined;
-      if (input?.id && !existing) throw new ServiceError("Staff account not found.", 404);
-      const username = existing ? existing.username : normalizeStaffUsername(input?.username);
-      if (!existing && !username) throw new ServiceError("Use 3–30 letters, numbers, periods, or underscores for the username.", 400);
-      const staff: Staff = {
-        id: existing?.id ?? randomUUID(),
-        email: existing?.email ?? staffAccountEmail(username!),
-        username,
-        name,
-        role: input.role,
-        manager: input.manager === true,
-        active: input.active === true,
-      };
-      const saved = apply(state, actor, { action: "staff", staff }) as Staff;
-      if (!existing && !demo) {
-        if (typeof payload.password !== "string" || payload.password.length < 12 || payload.password.length > 128) throw new ServiceError("Set an initial password of 12–128 characters.", 400);
-        await provisionAccount({ email: saved.email, name: saved.name, password: payload.password, username: saved.username! });
-      }
-      return saved;
-    });
+    const data = payload.action === "staff"
+      ? await saveStaff(identity, payload.staff, payload.password)
+      : await mutate((state) => apply(state, currentActor(state, identity), payload as Command));
     return json({ data });
   } catch (error) { return failure(error); }
 }

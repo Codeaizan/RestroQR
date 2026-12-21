@@ -46,10 +46,11 @@ function StaffApp({ path }: { path: string[] }) {
     setSigningIn(true);
     setAuthError("");
     try {
-      const login = username.trim().toLowerCase();
-      const field = login.includes("@") ? "email" : "username";
-      const response = await fetch("/api/auth/sign-in/" + field, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ [field]: login, password }) });
-      if (!response.ok) throw new Error("Could not sign in. Check your username and password.");
+      const response = await fetch("/api/auth/sign-in", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: username.trim(), password }) });
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        throw new Error(result?.error ?? "Could not sign in. Try again.");
+      }
       const updated = await workspace.refetch();
       if (!updated.data?.actor) throw new Error("Ask your manager to activate your restaurant access.");
       router.push("/" + updated.data.actor.role);

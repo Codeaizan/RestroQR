@@ -1,18 +1,42 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { eq } from "drizzle-orm";
-import { Pool } from "pg";
-import { restaurantService } from "./database-schema.ts";
+import { randomUUID } from "node:crypto";
+import { supabaseAdmin } from "./supabase-admin.ts";
+import { commitAgainstRevision, type RevisionStore } from "./revisions.ts";
 import { initialService, type Service } from "./service.ts";
 
 export type Member = { token: string; visitId: string; id: string; tableId: string };
 export type StoredService = Service & { members?: Member[] };
-export const pool = process.env.DATABASE_URL ? new Pool({ connectionString: process.env.DATABASE_URL, max: 8 }) : null;
-export const demo = process.env.NODE_ENV !== "production" && !pool && process.env.RESTRO_DEMO !== "0";
-const database = pool ? drizzle(pool) : null;
-const location = resolve(process.cwd(), ".restroqr", process.env.RESTROQR_TEST === "1" ? "test-service.json" : "service.json");
+export const demo = process.env.NODE_ENV !== "production" && !supabaseAdmin && process.env.RESTRO_DEMO !== "0";
+const location = resolve(process.cwd(), ".restroqr", process.env.RESTROQR_TEST === "1" ? "supabase-test-service.json" : "supabase-demo-service.json");
 const shared = globalThis as typeof globalThis & { restroqrWriteQueue?: Promise<unknown> };
+
+const table = "restroqr_service_v1";
+
+function emptyRestaurant(): StoredService {
+  const state = initialService();
+  return { ...state, tables: [], menu: [], spare: 0 };
+}
+
+const remote: RevisionStore<StoredService> = {
+  async read() {
+    if (!supabaseAdmin) throw new Error("Configure SUPABASE_SECRET_KEY to run restroQR in production.");
+    const { data, error } = await supabaseAdmin.from(table).select("revision,state").eq("id", "main").maybeSingle();
+    if (error) throw new Error("Supabase service read failed (" + error.code + ").");
+    return data ? { revision: data.revision as string, state: data.state as StoredService } : { revision: null, state: emptyRestaurant() };
+  },
+  async write(previous, state) {
+    if (!supabaseAdmin) throw new Error("Supabase storage is unavailable.");
+    const revision = randomUUID();
+    const target = supabaseAdmin.from(table);
+    const change = previous
+      ? target.update({ revision, state }).eq("id", "main").eq("revision", previous)
+      : target.upsert({ id: "main", revision, state }, { onConflict: "id", ignoreDuplicates: true });
+    const { data, error } = await change.select("revision").maybeSingle();
+    if (error) throw new Error("Supabase service write failed (" + error.code + ").");
+    return data?.revision === revision;
+  },
+};
 
 async function readLocal(): Promise<StoredService> {
   try {
@@ -24,29 +48,14 @@ async function readLocal(): Promise<StoredService> {
 }
 
 export async function readService(): Promise<StoredService> {
-  if (!database) {
-    if (!demo) throw new Error("Set DATABASE_URL to run restroQR outside local demo mode.");
-    return readLocal();
-  }
-  const [saved] = await database.select().from(restaurantService).where(eq(restaurantService.id, "main"));
-  return saved?.state ?? initialService();
+  return demo ? readLocal() : (await remote.read()).state;
 }
 
-export async function mutate<T>(operation: (state: StoredService) => T | Promise<T>): Promise<T> {
-  if (database) {
-    return database.transaction(async (tx) => {
-      await tx.insert(restaurantService).values({ id: "main", state: initialService() }).onConflictDoNothing();
-      const [saved] = await tx.select().from(restaurantService).where(eq(restaurantService.id, "main")).for("update");
-      const state = saved.state;
-      const result = await operation(state);
-      await tx.update(restaurantService).set({ state }).where(eq(restaurantService.id, "main"));
-      return result;
-    });
-  }
-  if (!demo) throw new Error("Set DATABASE_URL to run restroQR outside local demo mode.");
+export async function mutate<T>(operation: (state: StoredService) => T): Promise<T> {
+  if (!demo) return commitAgainstRevision(remote, operation);
   const work = (shared.restroqrWriteQueue ?? Promise.resolve()).then(async () => {
     const state = await readLocal();
-    const result = await operation(state);
+    const result = operation(state);
     await mkdir(dirname(location), { recursive: true });
     await writeFile(location + ".tmp", JSON.stringify(state), "utf8");
     await rename(location + ".tmp", location);

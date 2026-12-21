@@ -12,7 +12,7 @@ export default defineConfig({
   webServer: {
     command: "npm run dev -- --hostname 127.0.0.1 --port " + port,
     url: baseURL,
-    env: { RESTROQR_TEST: "1", DATABASE_URL: "", BETTER_AUTH_URL: "", NEXT_TELEMETRY_DISABLED: "1" },
+    env: { RESTROQR_TEST: "1", SUPABASE_SECRET_KEY: "", APP_URL: "", RESTRO_DEMO: "1", NEXT_TELEMETRY_DISABLED: "1" },
     reuseExistingServer: false,
     timeout: 120_000,
   },
