@@ -16,10 +16,10 @@ export type Line = LineInput & { id: string; name: string; unitPrice: number; st
 export type Order = { id: string; visitId: string; creator: string; source: Role; key: string; signature: string; created: number; lines: Line[] };
 export type PaymentMethod = "UPI" | "Card" | "Cash";
 export type Payment = { id: string; visitId: string; method: PaymentMethod; amount: number; reference: string; status: "Pending" | "Failed" | "Applied" | "Excess" | "Refunded"; created: number; confirmed?: number; refunded?: number; refundReference?: string; refundMethod?: string };
-export type Visit = { id: string; tables: string[]; party: number; waiter: string; code: string; codeExpires: number; phase: "Open" | "Locked" | "Closed" | "Released pending"; opened: number; closed?: number; finalized?: number; total?: number; discount: number; releaseOwner?: string; receiptToken: string; receiptExpires?: number; receiptProfile?: Pick<Profile, "name" | "address" | "contact" | "footer"> & { tableLabel: string } };
+export type Visit = { id: string; tables: string[]; party: number; waiter: string; code: string; phase: "Open" | "Locked" | "Closed" | "Released pending"; opened: number; closed?: number; finalized?: number; total?: number; discount: number; releaseOwner?: string; receiptToken: string; receiptExpires?: number; receiptProfile?: Pick<Profile, "name" | "address" | "contact" | "footer"> & { tableLabel: string } };
 export type Request = { id: string; visitId: string; kind: "Help" | "Bill" | "Payment check"; status: "New" | "Acknowledged" | "Resolved"; created: number; owner?: string };
 export type Move = { id: string; from: string; to: string; count: number; returned: boolean; created: number };
-export type Profile = { name: string; location: string; description: string; upiId: string; merchantName: string; address: string; contact: string; footer: string };
+export type Profile = { name: string; location: string; description: string; upiId: string; merchantName: string; address: string; contact: string; footer: string; featuredItemId?: string };
 export type Staff = { id: string; username: string; name: string; role: Exclude<Role, "guest">; manager: boolean; active: boolean; authUserId?: string; provisioning?: boolean };
 export type Audit = { id: string; action: string; actor: string; detail: string; created: number; visitId?: string; amount?: number };
 export type Service = { profile: Profile; tables: Table[]; menu: MenuItem[]; drafts: Record<string, MenuItem>; orders: Order[]; visits: Visit[]; requests: Request[]; payments: Payment[]; moves: Move[]; audit: Audit[]; staff: Staff[]; spare: number };
@@ -94,6 +94,9 @@ function seatTables(service: Service, ids: string[], party: number) {
 function endVisit(service: Service, visit: Visit, phase: "Closed" | "Released pending") {
   visit.phase = phase;
   visit.closed = Date.now();
+  resolveRequests(service, visit.id, "Help");
+  resolveRequests(service, visit.id, "Bill");
+  if (phase === "Closed") resolveRequests(service, visit.id, "Payment check");
   for (const id of visit.tables) {
     const table = getTable(service, id);
     table.status = "Needs cleaning";
@@ -110,7 +113,6 @@ function resolveRequests(service: Service, visitId: string, kind: Request["kind"
 }
 type Command =
   | { action: "seat"; tables: string[]; party: number; waiter?: string }
-  | { action: "reissue"; visitId: string }
   | { action: "moveVisit"; visitId: string; tables: string[] }
   | { action: "tableStatus"; tableId: string; status: "Available" | "Needs cleaning" | "Out of service" }
   | { action: "moveChairs"; from: string; to: string; count: number }
@@ -131,7 +133,7 @@ type Command =
   | { action: "release"; visitId: string; reason: string; owner: string; departed: boolean }
   | { action: "availability"; itemId: string; available: boolean }
   | { action: "stock"; itemId: string; delta: number; reason: string; lineId?: string }
-  | { action: "draft"; item: MenuItem }
+  | { action: "draft"; item: MenuItem; create?: boolean }
   | { action: "publish"; itemId: string }
   | { action: "layout"; table: Table; create?: boolean }
   | { action: "profile"; profile: Partial<Profile> }
@@ -150,18 +152,17 @@ export function apply(service: Service, actor: Actor, command: Command): unknown
     case "seat": {
       permitted(seat);
       const tables = seatTables(service, command.tables, command.party);
-      const visit: Visit = { id: randomUUID(), tables: command.tables, party: command.party, waiter: clean(command.waiter) || actor.name, code: String(randomInt(100000, 1000000)), codeExpires: Date.now() + 15 * 60_000, phase: "Open", opened: Date.now(), discount: 0, receiptToken: randomUUID() };
+      const reservedCodes = new Set(service.visits.filter((entry) => entry.phase === "Open" || entry.phase === "Locked").map((entry) => entry.code));
+      for (const table of tables) {
+        const previous = service.visits.findLast((entry) => entry.tables.includes(table.id));
+        if (previous) reservedCodes.add(previous.code);
+      }
+      let code = String(randomInt(100000, 1000000));
+      while (reservedCodes.has(code)) code = String(randomInt(100000, 1000000));
+      const visit: Visit = { id: randomUUID(), tables: command.tables, party: command.party, waiter: clean(command.waiter) || actor.name, code, phase: "Open", opened: Date.now(), discount: 0, receiptToken: randomUUID() };
       service.visits.push(visit);
       for (const table of tables) table.status = "Occupied";
       record(service, actor, "Opened visit", visitLabel(service, visit), visit.id);
-      return visit;
-    }
-    case "reissue": {
-      permitted(seat);
-      const visit = getVisit(service, command.visitId);
-      valid(["Open", "Locked"].includes(visit.phase), "This visit has closed.");
-      visit.code = String(randomInt(100000, 1000000));
-      visit.codeExpires = Date.now() + 15 * 60_000;
       return visit;
     }
     case "moveVisit": {
@@ -181,6 +182,7 @@ export function apply(service: Service, actor: Actor, command: Command): unknown
       const table = getTable(service, command.tableId);
       valid(!activeVisit(service, table.id), "An active visit is using this table.");
       valid(["Available", "Needs cleaning", "Out of service"].includes(command.status), "Choose a valid table status.");
+      permitted(counter || (command.status === "Available" && (table.status === "Needs cleaning" || table.status === "Available")), "Waiters can mark cleaned tables available.");
       table.status = command.status;
       return table;
     }
@@ -420,6 +422,7 @@ export function apply(service: Service, actor: Actor, command: Command): unknown
       permitted(manager);
       const item = command.item;
       valid(item && /^[a-z0-9-]{1,65}$/.test(item.id) && clean(item.name) && clean(item.category) && clean(item.station) && integer(item.price, 0, 100_000_000), "Check the required menu fields.");
+      valid(!command.create || (!Object.hasOwn(service.drafts, item.id) && !service.menu.some((entry) => entry.id === item.id)), "A menu item or draft already uses that name. Choose a different name.");
       valid(item.stock === null || integer(item.stock, 0, 9999), "Enter a valid initial stock count.");
       for (const option of [...(item.sizes ?? []), ...(item.extras ?? [])]) valid(clean(option.name) && integer(option.price, 0, 100_000_000), "Check the option price and label.");
       service.drafts[item.id] = { ...item, name: clean(item.name), description: clean(item.description, 400), category: clean(item.category), station: clean(item.station), image: item.image?.startsWith("/food/") ? item.image : undefined };
@@ -460,7 +463,12 @@ export function apply(service: Service, actor: Actor, command: Command): unknown
     }
     case "profile": {
       permitted(manager);
-      for (const key of Object.keys(service.profile) as (keyof Profile)[]) {
+      if (command.profile.featuredItemId !== undefined) {
+        const featured = clean(command.profile.featuredItemId, 65);
+        valid(!featured || service.menu.some((item) => item.id === featured && !item.archived), "Choose a published menu item to feature.");
+        service.profile.featuredItemId = featured;
+      }
+      for (const key of ["name", "location", "description", "upiId", "merchantName", "address", "contact", "footer"] as const) {
         if (typeof command.profile[key] === "string") service.profile[key] = clean(command.profile[key], 250);
       }
       valid(service.profile.name, "Enter a restaurant name.");

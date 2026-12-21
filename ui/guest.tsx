@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, BellRing, Check, CircleHelp, CreditCard, Menu as MenuIcon, ReceiptText, Search, ShoppingBag, Smartphone, Wallet } from "lucide-react";
+import { ArrowRight, BellRing, Check, CircleHelp, CreditCard, Menu as MenuIcon, Minus, Plus, ReceiptText, Search, ShoppingBag, Smartphone, Wallet } from "lucide-react";
 import { available } from "@/lib/view-model";
 import type { Line, LineInput, MenuItem, Order, Payment, Request } from "@/lib/service";
 import { Alert, Back, Badge, Brand, Empty, FormField, Loading, money, readJson, shortBill, time, useActions } from "./common";
@@ -12,11 +12,19 @@ import { Button } from "./button";
 
 export type GuestData = {
   profile: { name: string; location: string; description: string }; label: string; table: string;
-  menu: MenuItem[]; joined: boolean; visit?: { id: string; phase: string; discount: number; total: number };
+  menu: MenuItem[]; joined: boolean; canJoin: boolean; featuredItemId?: string; visit?: { id: string; phase: string; discount: number; total: number };
   orders?: Order[]; requests?: Request[]; payments?: Payment[]; paid?: boolean; receiptToken?: string; merchant?: { id: string; name: string } | null;
 };
 type CartLine = LineInput & { cartId: string; name: string };
 type Receipt = { number: string; restaurant: string; address: string; contact: string; footer: string; label: string; paidAt: number; method: string; reference: string; total: number; discount: number; orders: { id: string; lines: Line[] }[] };
+
+function QuantityStepper({ name, quantity, onChange }: { name: string; quantity: number; onChange: (quantity: number) => void }) {
+  return <div className="quantity-stepper" role="group" aria-label={name + " quantity"}>
+    <button type="button" aria-label={"Decrease " + name + " quantity"} disabled={quantity <= 1} onClick={() => onChange(quantity - 1)}><Minus size={17} /></button>
+    <output aria-label={name + " quantity"}>{quantity}</output>
+    <button type="button" aria-label={"Increase " + name + " quantity"} disabled={quantity >= 50} onClick={() => onChange(quantity + 1)}><Plus size={17} /></button>
+  </div>;
+}
 
 export function DishForm({ item, onAdd, action = "Add to cart" }: { item: MenuItem; onAdd: (line: LineInput) => void; action?: string }) {
   const [size, setSize] = useState(item.sizes?.[0]?.name ?? "");
@@ -27,15 +35,15 @@ export function DishForm({ item, onAdd, action = "Add to cart" }: { item: MenuIt
   const unit = (item.sizes?.find((value) => value.name === size)?.price ?? item.price) + (item.extras ?? []).filter((option) => extras.includes(option.name)).reduce((amount, option) => amount + option.price, 0);
   return <form className="stack dish-form" onSubmit={(event) => { event.preventDefault(); onAdd({ itemId: item.id, size: size || undefined, choice: choice || undefined, extras, note, quantity, expectedPrice: unit }); }}>
     {item.sizes?.length ? <fieldset><legend>Size</legend>{item.sizes.map((option) => <label className="radio-line" key={option.name}><input type="radio" name="size" checked={size === option.name} onChange={() => setSize(option.name)} /><span>{option.name}</span><strong>{money(option.price)}</strong></label>)}</fieldset> : null}
-    {item.choices?.length ? <fieldset><legend>Spice level</legend><div className="chips">{item.choices.map((option) => <button type="button" className={choice === option ? "selected" : ""} key={option} onClick={() => setChoice(option)}>{option}</button>)}</div></fieldset> : null}
+    {item.choices?.length ? <fieldset><legend>Options</legend><div className="chips">{item.choices.map((option) => <button type="button" aria-pressed={choice === option} className={choice === option ? "selected" : ""} key={option} onClick={() => setChoice(option)}>{option}</button>)}</div></fieldset> : null}
     {item.extras?.length ? <fieldset><legend>Extras <small>Optional</small></legend>{item.extras.map((option) => <label key={option.name} className="radio-line"><input type="checkbox" checked={extras.includes(option.name)} onChange={() => setExtras((previous) => previous.includes(option.name) ? previous.filter((name) => name !== option.name) : [...previous, option.name])} /><span>{option.name}</span><strong>+{money(option.price)}</strong></label>)}</fieldset> : null}
     <FormField title="Note for the chef" hint="Optional. The kitchen sees this note on this dish."><textarea maxLength={240} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Sauce on the side, please" rows={2} /></FormField>
-    <div className="actions wrap"><label className="inline-field">Quantity <input type="number" min={1} max={50} value={quantity} onChange={(event) => setQuantity(Number(event.target.value))} required /></label><button className="primary grow" disabled={!available(item)}>{available(item) ? action + " · " + money(unit * quantity) : "Sold out"}</button></div>
+    <div className="actions dish-actions"><QuantityStepper name={item.name} quantity={quantity} onChange={setQuantity} /><button className="primary grow" disabled={!available(item)}>{available(item) ? action + " · " + money(unit * quantity) : "Sold out"}</button></div>
   </form>;
 }
 
 function CartRows({ cart, onRemove, onQuantity }: { cart: CartLine[]; onRemove: (id: string) => void; onQuantity: (id: string, quantity: number) => void }) {
-  return <div>{cart.map((line) => <div className="list-row cart-row" key={line.cartId}><div><strong>{line.name}</strong><LineOptions line={line} /><div className="actions mini"><label className="inline-field" aria-label={"Quantity for " + line.name}><input type="number" min={1} max={50} value={line.quantity} onChange={(event) => onQuantity(line.cartId, Number(event.target.value))} /></label><button className="quiet" onClick={() => onRemove(line.cartId)}>Remove</button></div></div><strong>{money(line.expectedPrice * line.quantity)}</strong></div>)}</div>;
+  return <div>{cart.map((line) => <div className="list-row cart-row" key={line.cartId}><div><strong>{line.name}</strong><LineOptions line={line} /></div><strong>{money(line.expectedPrice * line.quantity)}</strong><div className="actions cart-controls"><QuantityStepper name={line.name} quantity={line.quantity} onChange={(quantity) => onQuantity(line.cartId, quantity)} /><button className="quiet" onClick={() => onRemove(line.cartId)} aria-label={"Remove " + line.name}>Remove</button></div></div>)}</div>;
 }
 
 export function LineOptions({ line }: { line: Pick<LineInput, "size" | "choice" | "extras" | "note"> }) {
@@ -47,7 +55,7 @@ function BillLines({ orders }: { orders: { id: string; source?: string; lines: L
   return <div className="stack">{orders.map((order, index) => <details className="bill-round" key={order.id} open><summary><span>Round {index + 1}<small>{order.source === "waiter" ? "Placed by waiter" : order.id}</small></span><strong>{money(order.lines.filter((line) => line.status !== "Voided").reduce((total, line) => total + line.quantity * line.unitPrice, 0))}</strong></summary>{order.lines.map((line) => <div className="list-row" key={line.id}><div><strong>{line.quantity} × {line.name}</strong><LineOptions line={{ ...line, note: undefined }} />{line.status === "Voided" && <Badge>Voided</Badge>}</div><span>{money(line.quantity * line.unitPrice)}</span></div>)}</details>)}</div>;
 }
 
-export function GuestApp({ table, page, itemId }: { table: string; page: string; itemId?: string }) {
+export function GuestApp({ table, page: routePage, itemId }: { table: string; page: string; itemId?: string }) {
   const router = useRouter();
   const root = "/t/" + encodeURIComponent(table);
   const data = useQuery({ queryKey: ["service", "guest", table], queryFn: () => readJson<GuestData>("/api/service?mode=guest&table=" + encodeURIComponent(table)), refetchInterval: 3500 });
@@ -72,6 +80,23 @@ export function GuestApp({ table, page, itemId }: { table: string; page: string;
   if (data.isPending) return <Loading />;
   if (!data.data) return <main className="connection"><Brand /><Alert error={data.error?.message} /><button onClick={() => data.refetch()}>Retry</button></main>;
   const restaurant = data.data;
+  if (!restaurant.joined) return <main className="guest-background"><div className="guest-phone guest-app">
+    <header className="guest-header"><span className="guest-brand">{restaurant.profile.name}</span><span className="table-label">{restaurant.label}</span></header>
+    <section className="guest-content stack join-content">
+      <h1>Enter your table code</h1>
+      <p>{restaurant.canJoin ? "Use the six-digit code your waiter gave you to open the menu." : "Ask your waiter to open a visit and give you the six-digit code."}</p>
+      <Alert error={actions.error || data.error?.message} />
+      <form className="stack" onSubmit={async (event) => {
+        event.preventDefault();
+        if (await actions.send({ action: "join", table, code })) router.replace(root + "/menu");
+      }}>
+        <FormField title="Code from your waiter"><input inputMode="numeric" autoComplete="one-time-code" className="join-input" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} required pattern="[0-9]{6}" /></FormField>
+        <button className="primary" disabled={actions.pending || code.length !== 6}>Open menu</button>
+      </form>
+      {restaurant.receiptToken && <Link className="button" href={"/receipt/" + restaurant.receiptToken}>View paid receipt</Link>}
+    </section>
+  </div></main>;
+  const page = routePage === "join" ? "menu" : routePage;
   const { visit, menu, paid, receiptToken } = restaurant;
   const total = cart.reduce((sum, line) => sum + line.quantity * line.expectedPrice, 0);
   const currentOrder = restaurant.orders?.find((order) => order.id === receiptOrder);
@@ -120,23 +145,22 @@ export function GuestApp({ table, page, itemId }: { table: string; page: string;
     }
   }
   const item = menu.find((entry) => entry.id === itemId);
-  const featured = menu.find((entry) => entry.image && entry.id === "butter") ?? menu.find((entry) => entry.image);
+  const featured = menu.find((entry) => entry.id === restaurant.featuredItemId && available(entry));
   const listed = menu.filter((entry) => (filter === "All" || entry.category === filter) && entry.name.toLowerCase().includes(search.toLowerCase()));
-  const nav = <nav className="phone-nav" aria-label="Guest navigation">{[{ label: "Menu", path: "menu", Icon: MenuIcon }, { label: "Bill", path: "bill", Icon: ReceiptText }, { label: "Help", path: "help", Icon: CircleHelp }].map(({ label, path, Icon }) => <Link key={path} href={root + "/" + path} aria-current={page === path ? "page" : undefined}><Icon size={19} />{label}</Link>)}</nav>;
-  return <main className="guest-background"><div className="guest-phone"><header className="guest-header"><Link href={root + "/menu"} className="guest-brand">{restaurant.profile.name}</Link><span className="table-label">{restaurant.label}</span></header>
+  const cartCount = cart.reduce((count, line) => count + line.quantity, 0);
+  const nav = <nav className="phone-nav" aria-label="Guest navigation">{[{ label: "Menu", path: "menu", Icon: MenuIcon }, { label: "Cart", path: "cart", Icon: ShoppingBag }, { label: "Bill", path: "bill", Icon: ReceiptText }, { label: "Help", path: "help", Icon: CircleHelp }].map(({ label, path, Icon }) => <Link key={path} href={root + "/" + path} aria-current={page === path || (page === "item" && path === "menu") ? "page" : undefined}><span className="nav-icon"><Icon size={19} />{path === "cart" && cartCount > 0 && <span className="nav-count">{cartCount}</span>}</span>{label}</Link>)}</nav>;
+  return <main className="guest-background"><div className="guest-phone guest-app"><header className="guest-header"><Link href={root + "/menu"} className="guest-brand">{restaurant.profile.name}</Link><span className="table-label">{restaurant.label}</span></header>
     <Alert error={actions.error || data.error?.message} message={actions.message} />
     {page === "menu" && <>
-      {featured?.image && !search && filter === "All" && <article className="guest-feature"><img src={featured.image} alt={featured.name} /><div><small>{restaurant.profile.description}</small><h1>{featured.name}</h1><p>{featured.description}</p><div className="actions spread"><strong>{money(featured.price)}</strong><Link className="button primary" href={root + "/item/" + featured.id}>View dish <ArrowRight size={16} /></Link></div></div></article>}
-      <section className="guest-content stack"><div className="search-input"><Search size={17} /><input aria-label="Search menu" placeholder="Search the menu" value={search} onChange={(event) => setSearch(event.target.value)} /></div>
+      {featured && !search && filter === "All" && <article className="guest-feature">{featured.image && <img src={featured.image} alt={featured.name} />}<div><small>Featured dish</small><h2>{featured.name}</h2><p>{featured.description}</p><div className="actions spread"><strong>{featured.sizes?.length ? "From " : ""}{money(featured.price)}</strong><Link className="button primary" href={root + "/item/" + featured.id}>View dish <ArrowRight size={16} /></Link></div></div></article>}
+      <section className="guest-content stack"><h1>Menu</h1><div className="search-input"><Search size={17} /><input aria-label="Search menu" placeholder="Search the menu" value={search} onChange={(event) => setSearch(event.target.value)} /></div>
       <div className="chips">{["All", ...new Set(menu.map((item) => item.category))].map((category) => <button key={category} className={filter === category ? "selected" : ""} onClick={() => setFilter(category)}>{category}</button>)}</div>
       {listed.length ? <div>{listed.map((entry) => <Link className="menu-row" key={entry.id} href={root + "/item/" + entry.id}><div><strong>{entry.name}</strong><small>{entry.description}</small><span>{entry.sizes?.length ? "From " : ""}{money(entry.price)}</span></div>{available(entry) ? <span className="row-add">+</span> : <Badge>Sold out</Badge>}</Link>)}</div> : <Empty>No dishes match your search.</Empty>}
       </section>
-      {cart.length > 0 && <div className="phone-action"><Link className="button primary" href={root + "/cart"}><ShoppingBag size={18} /> View cart · {money(total)}</Link></div>}
     </>}
     {page === "item" && <section className="guest-content stack">
       <Back href={root + "/menu"}>Menu</Back>{!item ? <Empty>This dish is unavailable.</Empty> : <>{item.image && <img src={item.image} className="dish-image" alt={item.name} />}<h1>{item.name}</h1><p>{item.description}</p>{item.vegetarian && <Badge tone="green">Vegetarian</Badge>}{visit?.phase === "Locked" ? <Alert message="Ordering has closed for this visit." /> : <DishForm key={item.id} item={item} onAdd={(line) => add(item, line)} />}</>}
     </section>}
-    {page === "join" && <section className="guest-content stack join-content"><Back href={root + "/menu"}>Back to menu</Back><h1>Join {restaurant.label}</h1><p>Enter the code your waiter gave you.</p><form className="stack" onSubmit={async (event) => { event.preventDefault(); if (await actions.send({ action: "join", table, code })) { const next = new URLSearchParams(window.location.search).get("return"); navigate(next && ["cart", "bill", "help"].includes(next) ? next : "menu"); } }}><FormField title="Code from your waiter"><input inputMode="numeric" autoComplete="one-time-code" className="join-input" value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, "").slice(0, 6))} required pattern="[0-9]{6}" /></FormField><button className="primary" disabled={actions.pending}>Join table</button></form><small>Your cart stays on this phone. At a different table? Scan its QR.</small></section>}
     {page === "cart" && <section className="guest-content stack"><Back href={root + "/menu"}>Menu</Back><h1>Your cart</h1>
       {cart.length ? <><CartRows cart={cart} onRemove={(id) => storeCart(cart.filter((line) => line.cartId !== id))} onQuantity={(id, quantity) => { if (quantity >= 1 && quantity <= 50) storeCart(cart.map((line) => line.cartId === id ? { ...line, quantity } : line)); }} />
       {conflicts.length > 0 && (priceReview || visit) && <Alert error={conflicts.map((change) => change.name + (change.price === undefined ? " is unavailable or its options changed." : " is now " + money(change.price) + ".")).join(" ")} />}

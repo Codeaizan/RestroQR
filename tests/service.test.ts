@@ -117,6 +117,20 @@ function finalized() {
   return { state, visit };
 }
 
+test("a table receives its next join code only after settlement and cleaning", () => {
+  const { state, visit } = finalized();
+  const seat = { action: "seat" as const, tables: ["12"], party: 2 };
+  const clean = { action: "tableStatus" as const, tableId: "12", status: "Available" as const };
+  assert.throws(() => apply(state, waiter, seat), /no longer available/);
+  assert.throws(() => apply(state, waiter, clean), /active visit/);
+  apply(state, counter, { action: "confirmPayment", visitId: visit.id, method: "Cash", reference: "cash-code-test", amount: 8000 });
+  assert.throws(() => apply(state, waiter, seat), /no longer available/);
+  apply(state, counter, { action: "close", visitId: visit.id });
+  assert.throws(() => apply(state, waiter, seat), /no longer available/);
+  apply(state, waiter, clean);
+  assert.notEqual((apply(state, waiter, seat) as Visit).code, visit.code);
+});
+
 test("pending UPI, successful replacement and late duplicate stay separate", () => {
   const { state, visit } = finalized();
   assert.throws(() => apply(state, waiter, { action: "order", visitId: visit.id, key: "new-after-lock-1", lines: [cola] }), /Ordering is closed/);

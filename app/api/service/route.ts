@@ -144,11 +144,13 @@ export async function GET(request: NextRequest) {
       const own = signed && service.visits.find((entry) => entry.id === signed.visitId && (signed.tableId === table || entry.tables.includes(table)));
       const visit = own && ["Open", "Locked"].includes(own.phase) ? own : undefined;
       const previous = own && !visit && paidAt(service, own.id) ? own : undefined;
-      const base = { profile: { name: service.profile.name, description: service.profile.description, location: service.profile.location }, label: location.label, table, menu: service.menu.filter((item) => !item.archived).map((item) => ({ ...item, stock: item.stock === null ? null : Math.min(1, item.stock) })), joined: Boolean(visit), receiptToken: previous && (previous.receiptExpires ?? 0) > Date.now() ? previous.receiptToken : undefined };
+      const base = { profile: { name: service.profile.name, description: service.profile.description, location: service.profile.location }, label: location.label, table, menu: [], joined: false, canJoin: Boolean(activeVisit(service, table)), receiptToken: previous && (previous.receiptExpires ?? 0) > Date.now() ? previous.receiptToken : undefined };
       if (!visit) return json(base);
       const paid = paidAt(service, visit.id);
       return json({
-        ...base, label: visitLabel(service, visit), visit: { id: visit.id, phase: visit.phase, discount: visit.discount, total: totalAt(service, visit) },
+        ...base, joined: true, featuredItemId: service.profile.featuredItemId,
+        menu: service.menu.filter((item) => !item.archived).map((item) => ({ ...item, stock: item.stock === null ? null : Math.min(1, item.stock) })),
+        label: visitLabel(service, visit), visit: { id: visit.id, phase: visit.phase, discount: visit.discount, total: totalAt(service, visit) },
         orders: ordersAt(service, visit.id).map(({ creator, key, signature, ...order }) => order),
         requests: service.requests.filter((item) => item.visitId === visit.id),
         payments: paymentsAt(service, visit.id).map(({ id, method, amount, status }) => ({ id, method, amount, status })),
@@ -164,7 +166,10 @@ export async function GET(request: NextRequest) {
     return json({ actor, demo, state: {
       profile: counter ? service.profile : { name: service.profile.name },
       tables: service.tables,
-      visits: service.visits.map((visit) => ({ ...visit, ...(kitchen ? { code: "", receiptToken: "", finalized: undefined, total: undefined, discount: 0 } : { receiptToken: "" }) })),
+      visits: service.visits.map((visit) => ({
+        ...visit, code: !kitchen && (visit.phase === "Open" || visit.phase === "Locked") ? visit.code : "", receiptToken: "",
+        ...(kitchen ? { finalized: undefined, total: undefined, discount: 0 } : {}),
+      })),
       orders: service.orders.map(({ key, signature, ...order }) => order),
       menu, drafts: actor.manager ? service.drafts : {},
       requests: kitchen ? [] : service.requests,
@@ -212,7 +217,7 @@ export async function POST(request: NextRequest) {
       joinLimits.set(key, limit);
       const member = await mutate((state) => {
         const visit = activeVisit(state, table);
-        if (!visit || visit.code !== code || visit.codeExpires < now) throw new ServiceError("That code didn’t work. Ask your waiter for the current code.", 403);
+        if (!visit || visit.code !== code) throw new ServiceError("That code didn’t work. Ask your waiter for the code for this visit.", 403);
         const existing = state.members?.find((entry) => entry.token === request.cookies.get(guestCookie)?.value && entry.visitId === visit.id);
         if (existing) return existing;
         const created = { token: randomUUID(), id: randomUUID(), visitId: visit.id, tableId: table };

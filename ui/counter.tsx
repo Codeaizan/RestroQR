@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Armchair, ArrowRightLeft, Bell, CirclePlus, Clock3, ExternalLink, Grid2X2, MapPin, Pencil, RotateCcw, Search, Users, X } from "lucide-react";
+import { Armchair, ArrowRightLeft, Bell, CirclePlus, Clock3, ExternalLink, Grid2X2, MapPin, Pencil, Search, Users, X } from "lucide-react";
 import { activeVisit, ordersAt, paidAt, paymentsAt, totalAt, visitLabel } from "@/lib/view-model";
 import type { Actor, PaymentMethod, Service, Table, Visit } from "@/lib/service";
 import { Badge, Empty, FormField, Heading, money, shortBill, time, useActions } from "./common";
@@ -94,7 +94,7 @@ function Floor({ state, actor, actions }: Props) {
           <div className="detail-grid"><div><small>Live seats</small><strong>{visit ? tables.filter((table) => visit.tables.includes(table.id)).reduce((sum, table) => sum + table.liveSeats, 0) : focused.liveSeats}</strong></div><div><small>{visit ? "Guests seated" : "Default seats"}</small><strong>{visit?.party ?? focused.seats}</strong></div></div>
           {visit ? <div className="stack">
             <div className="list-row"><span><Clock3 size={15} /> Opened {time(visit.opened)}</span><strong>{visit.waiter}</strong></div>
-            {visit.phase === "Open" && <section className="code-card"><small>Guest join code</small><strong>{visit.codeExpires > Date.now() ? visit.code.replace(/^(\d{3})(\d{3})$/, "$1 $2") : "Expired"}</strong><span>Scan the QR sticker on the table.</span><button className="quiet" onClick={() => actions.send({ action: "reissue", visitId: visit.id })}><RotateCcw size={14} /> New code</button></section>}
+            <section className="code-card"><small>Guest join code</small><strong>{visit.code.replace(/^(\d{3})(\d{3})$/, "$1 $2")}</strong><span>Valid until this visit closes.</span></section>
             <div className="list-row"><span>Order rounds</span><strong>{orders.length}</strong></div>
             <div className="list-row total"><span>Table bill</span><strong>{money(totalAt(state, visit))}</strong></div>
             <Link className="button primary" href={visit.phase === "Locked" ? "/counter/payments?visit=" + visit.id : "/counter/orders?visit=" + visit.id}>{visit.phase === "Locked" ? "Review payment" : "View orders"}</Link>

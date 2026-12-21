@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Armchair, ArrowRight, Bell, ClipboardList, Grid2X2, HandPlatter, Plus, Search } from "lucide-react";
-import type { Actor, Line, LineInput, MenuItem, Service, Visit } from "@/lib/service";
+import type { Actor, Line, LineInput, MenuItem, Request, Service, Visit } from "@/lib/service";
 import { activeVisit, available, ordersAt, paidAt, paymentsAt, totalAt, visitLabel } from "@/lib/view-model";
 import { Back, Badge, Empty, FormField, Heading, money, time, useActions } from "./common";
 import { DishForm, LineOptions } from "./guest";
@@ -17,6 +17,20 @@ const waiterTabs = [
 ];
 function minutesSince(at: number) { return Math.max(0, Math.floor((Date.now() - at) / 60_000)); }
 function duration(at: number) { return minutesSince(at) + " min"; }
+type PendingRequest = { request: Request; visit: Visit; sections: string[] };
+const requestKinds = ["All open", "Help", "Bill", "Payment check"] as const;
+
+function pendingRequests(state: Service): PendingRequest[] {
+  const visits = new Map(state.visits.map((visit) => [visit.id, visit]));
+  const tables = new Map(state.tables.map((table) => [table.id, table.section]));
+  return state.requests.flatMap((request) => {
+    const visit = visits.get(request.visitId);
+    if (!visit || request.status === "Resolved") return [];
+    if (visit.phase !== "Open" && visit.phase !== "Locked" && !(visit.phase === "Released pending" && request.kind === "Payment check")) return [];
+    const sections = [...new Set(visit.tables.flatMap((table) => tables.get(table) ?? []))];
+    return [{ request, visit, sections }];
+  });
+}
 
 export function Kitchen({ state, page, actions }: Props) {
   const [station, setStation] = useState("All stations");
@@ -46,9 +60,15 @@ export function Kitchen({ state, page, actions }: Props) {
 }
 
 export function Waiter({ state, actor, page = "", detail, actions }: Props & { actor: Actor; detail?: string }) {
+  const pending = pendingRequests(state);
+  const newRequests = pending.filter(({ request }) => request.status === "New");
+  const latest = newRequests.at(-1);
   return <main className="waiter-main">
-    {page === "order" ? <WaiterOrder key={detail} state={state} detail={detail} actions={actions} /> : page === "visit" ? <WaiterVisit key={detail} state={state} detail={detail} actions={actions} /> : page === "pickups" ? <Pickups state={state} actions={actions} /> : page === "requests" ? <Requests state={state} actions={actions} /> : <WaiterTables state={state} actor={actor} actions={actions} />}
-    <nav className="phone-nav" aria-label="Waiter navigation">{waiterTabs.map(({ label, href, page: tab, Icon }) => <Link key={href} href={href} aria-current={(page === tab || (!tab && ["visit", "order"].includes(page))) ? "page" : undefined}><Icon size={20} />{label}</Link>)}</nav>
+    <div className={latest ? "waiter-notification" : undefined} role="status" aria-atomic="true">
+      {latest && <><Bell size={19} aria-hidden="true" /><div><strong>{newRequests.length} new {newRequests.length === 1 ? "request" : "requests"}</strong><small>{latest.request.kind} · {visitLabel(state, latest.visit)}</small></div>{page !== "requests" && <Link className="button" href="/waiter/requests">View requests</Link>}</>}
+    </div>
+    {page === "order" ? <WaiterOrder key={detail} state={state} detail={detail} actions={actions} /> : page === "visit" ? <WaiterVisit key={detail} state={state} detail={detail} actions={actions} /> : page === "pickups" ? <Pickups state={state} actions={actions} /> : page === "requests" ? <Requests state={state} actions={actions} pending={pending} /> : <WaiterTables state={state} actor={actor} actions={actions} />}
+    <nav className="phone-nav" aria-label="Waiter navigation">{waiterTabs.map(({ label, href, page: tab, Icon }) => <Link key={href} href={href} aria-current={(page === tab || (!tab && ["visit", "order"].includes(page))) ? "page" : undefined}><span className="nav-icon"><Icon size={20} />{tab === "requests" && pending.length > 0 && <span className="nav-count">{pending.length}</span>}</span>{label}</Link>)}</nav>
   </main>;
 }
 
@@ -62,9 +82,16 @@ function WaiterTables({ state, actor, actions }: { state: Service; actor: Actor;
   const [count, setCount] = useState(1);
   const open = state.visits.filter((visit) => ["Open", "Locked"].includes(visit.phase));
   const tables = state.tables.filter((table) => !table.retired && table.status === "Available");
+  const cleaning = state.tables.filter((table) => !table.retired && table.status === "Needs cleaning");
   const capacity = tables.filter((table) => selection.includes(table.id)).reduce((sum, table) => sum + table.liveSeats, 0);
   const recommended = tables.filter((table) => table.liveSeats >= party).sort((left, right) => left.liveSeats - right.liveSeats)[0];
   return <div className="waiter-content stack"><Heading title="Tables" subtitle={"Dine-in service · " + actor.name} />
+    {cleaning.length > 0 && <section className="panel stack"><h2>Needs cleaning</h2>{cleaning.map((table) => <div className="list-row" key={table.id}>
+      <div><strong>{table.label}</strong><small>{table.section}</small></div>
+      <button disabled={actions.pending} onClick={async () => {
+        if (await actions.send({ action: "tableStatus", tableId: table.id, status: "Available" })) actions.setMessage(table.label + " is available.");
+      }}>Mark clean and available</button>
+    </div>)}</section>}
     <section className="panel stack"><div className="actions spread"><h2>Seat a party</h2><button className="quiet" onClick={() => setShowChairs(!showChairs)}><Armchair size={17} /> Move chairs</button></div>
       {showChairs && <form className="stack soft-panel" onSubmit={async (event) => { event.preventDefault(); if (await actions.send({ action: "moveChairs", from: source, to: destination, count })) setShowChairs(false); }}>
         <FormField title="Move from"><select value={source} onChange={(event) => setSource(event.target.value)}><option value="spare">Spare chairs · {state.spare}</option>{tables.map((table) => <option key={table.id} value={table.id}>{table.label} · {table.liveSeats} seats</option>)}</select></FormField>
@@ -85,7 +112,7 @@ function WaiterVisit({ state, detail, actions }: Props & { detail?: string }) {
   const [editing, setEditing] = useState<{ orderId: string; lineId: string; note: string; reason: string } | null>(null);
   return <div className="waiter-content stack"><Back href="/waiter">Tables</Back>{visit ? <>
     <Heading title={visitLabel(state, visit)} subtitle={visit.party + " guests · " + visit.waiter} /><Badge>{visit.phase}</Badge>
-    {["Open", "Locked"].includes(visit.phase) && <section className="code-card"><small>Guest join code</small><strong>{visit.codeExpires > Date.now() ? visit.code.replace(/^(\d{3})(\d{3})$/, "$1 $2") : "Expired"}</strong><span>Scan the QR sticker and enter this code.</span><button className="quiet" disabled={actions.pending} onClick={() => actions.send({ action: "reissue", visitId: visit.id })}>Issue new code</button></section>}
+    {["Open", "Locked"].includes(visit.phase) && <section className="code-card"><small>Guest join code</small><strong>{visit.code.replace(/^(\d{3})(\d{3})$/, "$1 $2")}</strong><span>Valid until this visit closes.</span></section>}
     {visit.phase === "Open" && <Link className="button primary" href={"/waiter/order/" + visit.id}>Add order for {visitLabel(state, visit)}</Link>}
     <section className="panel stack"><h2>Orders and bill</h2>{ordersAt(state, visit.id).map((order) => <details className="bill-round" key={order.id}><summary>{order.id}<small>{time(order.created)}</small></summary>{order.lines.map((line) => <div className="list-row" key={line.id}><div><strong>{line.quantity} × {line.name}</strong><LineOptions line={line} /><Badge>{line.status}</Badge></div>{visit.phase === "Open" && ["New", "Preparing"].includes(line.status) && <button className="quiet mini" onClick={() => setEditing({ orderId: order.id, lineId: line.id, note: line.note ?? "", reason: "" })}>Update chef note</button>}</div>)}</details>)}<div className="list-row total"><span>Table bill</span><strong>{money(totalAt(state, visit))}</strong></div>
     {editing && <form className="stack soft-panel" onSubmit={async (event) => { event.preventDefault(); if (await actions.send({ action: "note", ...editing })) setEditing(null); }}><p>Confirm with the kitchen before recording a change to a submitted item.</p><FormField title="Updated note"><textarea maxLength={240} value={editing.note} onChange={(event) => setEditing({ ...editing, note: event.target.value })} /></FormField><FormField title="Reason"><input required value={editing.reason} onChange={(event) => setEditing({ ...editing, reason: event.target.value })} /></FormField><div className="actions"><button className="primary" disabled={actions.pending}>Send change</button><button type="button" onClick={() => setEditing(null)}>Cancel</button></div></form>}
@@ -128,19 +155,22 @@ function Pickups({ state, actions }: Props) {
   </div>;
 }
 
-function Requests({ state, actions }: Props) {
-  const [filter, setFilter] = useState("All open");
+function Requests({ state, actions, pending }: Props & { pending: PendingRequest[] }) {
+  const [filter, setFilter] = useState<typeof requestKinds[number]>("All open");
+  const [section, setSection] = useState("");
   const [review, setReview] = useState<string | null>(null);
-  const requests = state.requests.filter((request) => request.status !== "Resolved" && (filter === "All open" || request.kind === filter));
+  const sections = [...new Set([...state.tables.filter((table) => !table.retired).map((table) => table.section), ...pending.flatMap((entry) => entry.sections)])];
+  const inSection = pending.filter((entry) => !section || entry.sections.includes(section));
+  const requests = inSection.filter(({ request }) => filter === "All open" || request.kind === filter);
   const selected = state.visits.find((visit) => visit.id === review);
-  return <div className="waiter-content stack"><Heading title="Requests" subtitle="Assistance, bill review, and payment checks." /><div className="chips">{["All open", "Help", "Bill", "Payment check"].map((name) => <button className={filter === name ? "selected" : ""} key={name} onClick={() => setFilter(name)}>{name}</button>)}</div>
-    {requests.length ? requests.map((request) => {
-      const visit = state.visits.find((item) => item.id === request.visitId);
-      if (!visit) return null;
-      return <article className="panel stack" key={request.id}><div className="actions spread"><div><h2>{visitLabel(state, visit)}</h2><small>{request.kind} · {duration(request.created)}</small></div><Badge>{request.status}</Badge></div>
+  return <div className="waiter-content stack"><Heading title="Requests" subtitle="Assistance, bill review, and payment checks." />
+    <FormField title="Dining section"><select value={section} onChange={(event) => setSection(event.target.value)}><option value="">All sections ({pending.length})</option>{sections.map((name) => <option key={name} value={name}>{name} ({pending.filter((entry) => entry.sections.includes(name)).length})</option>)}</select></FormField>
+    <div className="chips">{requestKinds.map((name) => <button aria-pressed={filter === name} className={filter === name ? "selected" : ""} key={name} onClick={() => setFilter(name)}>{name} <span className="filter-count">{name === "All open" ? inSection.length : inSection.filter(({ request }) => request.kind === name).length}</span></button>)}</div>
+    {requests.length ? requests.map(({ request, visit }) => (
+      <article className="panel stack" key={request.id}><div className="actions spread"><div><h2>{visitLabel(state, visit)}</h2><small>{request.kind} · {duration(request.created)}</small></div><Badge>{request.status}</Badge></div>
         {request.kind === "Bill" ? <button className="primary" onClick={() => setReview(visit.id)}>Review bill · {money(totalAt(state, visit))}</button> : request.kind === "Payment check" ? <p>Counter notified. The bill stays pending until payment is verified.</p> : <button onClick={() => actions.send({ action: "resolve", id: request.id, status: request.status === "New" ? "Acknowledged" : "Resolved" })}>{request.status === "New" ? "Acknowledge" : "Resolve request"}</button>}
-      </article>;
-    }) : <Empty>No open requests.</Empty>}
+      </article>
+    )) : <Empty>No open requests.</Empty>}
     {selected && <section className="panel stack"><h2>Review {visitLabel(state, selected)}</h2>{ordersAt(state, selected.id).flatMap((order) => order.lines).filter((line) => line.status !== "Voided").map((line) => <div className="list-row" key={line.id}><div><strong>{line.quantity} × {line.name}</strong><LineOptions line={line} /></div><Badge>{line.status}</Badge></div>)}<div className="list-row total"><strong>Final total</strong><strong>{money(totalAt(state, selected))}</strong></div><p>Guests can choose payment after you finalize. New orders will pause.</p><button className="primary" disabled={actions.pending} onClick={async () => { if (await actions.send({ action: "finalize", visitId: selected.id, expectedTotal: totalAt(state, selected) })) setReview(null); }}>Finalize bill</button></section>}
     {state.visits.filter((visit) => visit.phase === "Locked" && !paidAt(state, visit.id) && paymentsAt(state, visit.id).some((item) => item.method === "UPI" && item.status === "Pending")).map((visit) => <article className="panel stack" key={visit.id}><h2>{visitLabel(state, visit)} · UPI</h2><button onClick={() => actions.send({ action: "request", visitId: visit.id, kind: "Payment check" })}>Ask Counter to verify</button></article>)}
   </div>;
